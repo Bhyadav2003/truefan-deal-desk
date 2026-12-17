@@ -1,0 +1,16 @@
+# Render blueprint: one free web service that builds the app and serves it on one port.
+# The free plan's disk is temporary, so the database is re-seeded (TrueFan accounts, suggested
+# plays and the fictional demo pipeline) whenever the service restarts. Visitors' edits do not last.
+services:
+  - type: web
+    name: truefan-deal-desk
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production

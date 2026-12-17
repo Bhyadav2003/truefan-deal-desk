@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ether Deal Desk concept</title>
+<meta name="claude:search" content="Ether Deal Desk, a concept CRM for an enterprise AI platform's sales team, in the style of HubSpot: a leadership dashboard with pipeline, forecast and reply-speed charts, pipeline analytics with stage conversion, forecast categories and industry heat maps, a drag-and-drop deal board, a deployment center for forward-deployed engineers with effort, integrations, compliance and approvals, companies, contacts and tasks, and an inbound desk that turns emails into scored deals. Light blue and white with deep blue accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafaf7,#111214);--card:light-dark(#ffffff,#18191c);--soft:light-dark(#f1f0ec,#202226);--side:light-dark(#f7f6f2,#141518);--ink:light-dark(#141414,#f1f0ec);--mute:light-dark(#6b6a64,#a3a29c);--line:light-dark(#e0e0dc,#2c2d31);--br:light-dark(#1656c6,#6ea8fe);--brs:light-dark(#e7eefb,#1a2740);--red:light-dark(#be2c4d,#f07a92);--grn:light-dark(#157a4b,#4cc98a);--blu:light-dark(#3967b5,#9cc0f5);--grad:linear-gradient(90deg,#1656c6 0%,#1c72c4 45%,#00818f 100%);--sh:0 1px 2px rgb(0 0 0/.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Host Grotesk",ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:500}
+button.q{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--sh)}button.b{background:var(--grad);border-color:transparent;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.scroll{overflow-x:auto}.mute{color:var(--mute)}.sm{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--sh)}
+.card h2{font-size:17px;margin-bottom:12px}
+.chip{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;font-weight:500}
+.t1{background:var(--br);border-color:var(--br);color:#fff}.t2{background:var(--brs);border-color:var(--brs);color:var(--br)}.t3{color:var(--mute)}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:11.5px;font-weight:600;color:#fff;vertical-align:middle;flex:none}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;font-weight:500;color:var(--mute)}
+th button{all:unset;cursor:pointer}
+.rl{cursor:pointer}.rl:hover td{background:var(--soft)}
+.late{color:var(--red);font-weight:500}.src{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:1px 8px;border-radius:99px;white-space:nowrap}.src.wf{background:var(--brs);color:var(--br)}.src.em{background:var(--soft);color:var(--mute)}.src svg{width:11px;height:11px}.good{color:var(--grn)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;background:var(--side)}
+.logo{display:grid;gap:6px;padding:0 4px 16px;white-space:nowrap;flex:none}.logo img{display:block;width:100%;max-width:200px;height:auto;border-radius:10px}.ld{font-size:15px;font-weight:500;color:var(--mute);padding-left:6px}
+
+.logo small{font-weight:400;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 7px}
+aside a{display:flex;justify-content:space-between;align-items:center;color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:8px;font-size:15px}
+aside a:hover{background:var(--soft)}aside a[aria-current]{background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);font-weight:500}
+aside a b{font-weight:500;font-size:12px;background:var(--br);color:#fff;border-radius:99px;padding:0 7px}
+.sfoot{margin-top:auto;font-size:12.5px;color:var(--mute);padding:10px;display:grid;gap:6px}
+.dot{display:inline-flex;align-items:center;gap:6px}.dot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--line)}.dot.on::before{background:var(--grn)}
+.top{display:flex;gap:10px;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(6px);z-index:5;flex-wrap:wrap}
+.top input{max-width:380px}
+.top .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.res{position:absolute;top:56px;left:28px;width:min(420px,90vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgb(0 0 0/.12);padding:6px;display:none;z-index:9}
+.res.on{display:block}.res div{padding:8px 10px;border-radius:6px;cursor:pointer}.res div:hover{background:var(--soft)}
+main{padding:24px 28px 70px}
+.view{display:none}.view.on{display:block}
+.vh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:30px 28px;border-radius:14px;color:#fff;background:radial-gradient(rgb(255 255 255/.16) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(115deg,#2c4a88 0%,#4b6fb6 38%,#86a3d8 68%,#5676b8 100%)}
+.vh h1{color:#fff}.vh .mute,.vh .sm.mute,.vh label{color:rgb(255 255 255/.82)!important}.vh select{background:rgb(255 255 255/.95);color:#141414;border-color:transparent}.vh .tg{background:rgb(255 255 255/.2)}.vh .tg button{color:#fff}.vh .tg button[aria-pressed=true]{background:#fff;color:#141414}
+.vh h1{font-size:clamp(28px,3.4vw,40px)}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}aside a{flex:none}.logo{padding:0;display:flex;align-items:center}.logo img{width:110px}.logo .ld{display:none}.sfoot{display:none}main,.top{padding-left:16px;padding-right:16px}.res{left:16px}}
+</style>
+<div class="app">
+<aside>
+<div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVYAAABkCAIAAABSCI/GAAAMXWlDQ1BJQ0MgUHJvZmlsZQAAeJyVVwdYk9fXP+/IhBBmGDLCXqKIjAAyQtgge7sISYBACDEDFXGhpRWsAxUHTrQqYtE6AKkTtWClKG7raNSiotRiLU6U/5ME0Nr/933Pd54n7z3P75z7u7977k3eHAB6H1ciEaG6AEViuTQpIoSZkZnFJD0FLTAGFEyAweXJJOyEhFgAgJHxn/bqOiCq8Yqbiuvf8f/V9PgCGQ8ASQCAHL6MVwSAHAbAO3gSqRyAWAYAtrPkEpW/DQAMpRmZWQDEwyo/T+N3qPwcjX9HnZOSxAEg9gOQtblcaR6AziAAMEt4eXIAujkAuIv5QjEAXbWfwKKiYj4AfRkAOJXw8iQAdBU/K+cznrx/cOaMcnK5eaO+Zi9qI4cKZRIRd87/sxz/txWJFCNrOAGAdr40Mkm1ZwCkv7A4RuVrA6C4OCcuHgD0AVBdIV+dr/Jt8hWRqZp81JMn42QBAAMAjZSJkqOG8el8bmgMAJgDoFKBmMMexpfnCsNVOboAaJ1YFBc7PPegUB6VAgAmAGiHQBaWPIwrpcVJIxpe5UrVPAwAjMyVqvUYAmCWisJUtmYtzCNfEDXMicWV5qekAwAVAOOXCNPiAEAHABPLCpNjhnPKSvM5cSM5UkWSal92AFi1QBwRMqpZGp40nN9UJBupA9aZL4yKG/bvyfNTIjV1w/p5XLV+EwBsUCBmj9RquUCWETuyF74gNExTB9xQIE5N1uC4nUQekqSZi3tLRAnD+XicQBShwm0A8GxZSfLI3HK5NGX47PBqiTwhRaMT31XAjU7Q6MGPQSxwIBSYoAAm5EAxFICwq6+5D5jDkXDgghTyQABuw8jIjHR1RAxcSIZS+APEIADZ6LwQdVQAJSCGD1+gKkw4immebpA7HFOxFMIjkEIRcKAYRFAMCpCO5qfB7yAF4aieGBCBQJ0hAPG/VHKBCbxhFtWs/46PoJ8QNnAgdhhRjKzApI9kEsOIocRIYjjRGTfDA3F/PBYPxIPxQNwDZ+G+I1o/5RMeEboJDwjXCErCrRnCcukXKieDEhTDtRZAzuc1wx1wD9wLD8ED8EAVM87AzcAN98RZOBsPwv1xL9z3H/pH1X52QsNcFHcKSjGmBFOcvqg+U8dFx2uURVXHz2uh0ZUzWlvOaOQLls8iQuBDMcR8mYl9gx3C2rHT2HnsGNYMTOwk1oJ1YsdV/uiN+11940ZWS1LrKQTRv+7Mp1NUVU3m3uDe6z6oickFs+WqLyOnWDJHKszLlzPZEolIwIwS88aNZXq4e3gDqN5Fmp+6l4nqdwzC6PyELf4NIODk0NDQj5+w6JMAP/gAUI9+wpxYAHpaAB1HeQppiQbDVQ8CUIEOhmAKlmALTuAGHuAN/hAMYRAN8ZACmTAdeJAPRSCFWVAGi6ACqmAlrIWNsBV2wB74Hg5CMxyD0/ATXIBLcA1ugxJ64Bn0wyt4jyAICaEhBogpYoXYI66IB8JCApEwJBZJQjKRbCQPESMKpAxZjFQh1chGZDtSj/yAHEVOI+eRbuQWch/pRf5C3qEYqo0aohaoAzoeZaFsNAZNQaeheehMtBRdgi5H16N16D60CT2NXkCvoUr0GTqAAaaFMTBrzA1jYRwsHsvCcjEpNh+rxGqwOqwRa8XasSuYEuvD3uJE3ABn4m64Px6Jp+I8fCY+H1+Gb8T34E34WfwKfh/vxz8SaARzgivBjxBFyCDkEWYRKgg1hF2EI4RzhGuEHsIrIpHIIDoSfYiRxExiAXEucRlxM3E/8RSxm/iQOEAikUxJrqQAUjyJS5KTKkgbSPtIJ0mXST2kN2QtshXZgxxOziKLyeXkGvJe8gnyZfJj8nuKLsWe4keJp/ApcygrKDsprZSLlB7Ke6oe1ZEaQE2hFlAXUddTG6nnqHeoL7W0tGy0fLUStYRaC7XWax3Q6tC6r/VWW1/bRZujPVVbob1ce7f2Ke1b2i9pNJoDLZiWRZPTltPqaWdo92hvdAx0xulE6fB1FujU6jTpXNZ5TqfQ7els+nR6Kb2Gfoh+kd6nS9F10OXocnXn69bqHtW9oTugZ6A3QS9er0hvmd5evfN6T/RJ+g76Yfp8/SX6O/TP6D80wAxsDTgGPIPFBjsNzhn0GBINHQ2jDAsMqwy/N+wy7DfSN/I0SjOabVRrdNxIycAYDowohoixgnGQcZ3xztjCmG0sMF5q3Gh82fi1yRiTYBOBSaXJfpNrJu9MmaZhpoWmq0ybTe+a4WYuZolms8y2mJ0z6xtjOMZ/DG9M5ZiDY341R81dzJPM55rvMO80H7CwtIiwkFhssDhj0WfJsAy2LLBcY3nCstfKwCrQSmi1xuqk1VOmEZPNFDHXM88y+63NrSOtFdbbrbus39s42qTalNvst7lrS7Vl2ebarrFts+23s7KbbFdm12D3qz3FnmWfb7/Ovt3+tYOjQ7rD1w7NDk8cTRyjHEsdGxzvONGcgpxmOtU5XXUmOrOcC503O19yQV28XPJdal0uuqKu3q5C182u3WMJY33HisfWjb3hpu3Gditxa3C7P44xLnZc+bjmcc/H243PGr9qfPv4j+5e7iL3ne63J+hPiJ5QPqF1wl8eLh48j1qPqxNpE8MnLpjYMvGFp6unwHOL500vA6/JXl97tXl98Pbxlno3evf62Plk+2zyucEyZCWwlrE6fAm+Ib4LfI/5vvXz9pP7HfT709/Nv9B/r/+TSY6TBJN2TnoYYBPADdgeoAxkBmYHbgtUBlkHcYPqgh4E2wbzg3cFP2Y7swvY+9jPQ9xDpCFHQl5z/DjzOKdCsdCI0MrQrjD9sNSwjWH3wm3C88IbwvsjvCLmRpyKJETGRK6KvBFlEcWLqo/qj/aJnhd9NkY7JjlmY8yDWJdYaWzrZHRy9OTVk+/E2ceJ45rjIT4qfnX83QTHhJkJPyYSExMSaxMfJU1IKktqTzZInpG8N/lVSkjKipTbqU6pitS2NHra1LT6tNfpoenV6cqM8RnzMi5kmmUKM1uySFlpWbuyBqaETVk7pWeq19SKqdenOU6bPe38dLPpounHZ9BncGccyiZkp2fvzR7kxnPruAM5UTmbcvp5HN463jN+MH8Nv1cQIKgWPM4NyK3OfZIXkLc6rzc/KL8mv0/IEW4UviiILNha8LowvnB34ZAoXbS/iFyUXXRUrC8uFJ8ttiyeXdwtcZVUSJQz/WaundkvjZHukiGyabIWuaFcIu9UOCm+UtwvCSypLXkzK23Wodl6s8WzO+e4zFk653FpeOl3c/G5vLltZdZli8ruz2PP2z4fmZ8zv22B7YIlC3oWRizcs4i6qHDRL+Xu5dXlfy9OX9y6xGLJwiUPv4r4qqFCp0JaceNr/6+3foN/I/yma+nEpRuWfqzkV/5c5V5VUzW4jLfs528nfLv+26Hlucu7Vniv2LKSuFK88vqqoFV7qvWqS6sfrp68umkNc03lmr/Xzlh7vsazZus66jrFOuX62PUtG+w2rNwwuDF/47XakNr9m8w3Ld30ejN/8+UtwVsat1psrdr6bptw283tEdub6hzqanYQd5TseLQzbWf7d6zv6neZ7ara9WG3eLdyT9Kes/U+9fV7zfeuaEAbFA29+6buu/R96PctjW6N2/cz9lcdgAOKA09/yP7h+sGYg22HWIcaD9sf3nTE4EhlE9I0p6m/Ob9Z2ZLZ0n00+mhbq3/rkR/H/bj7mPWx2uNGx1ecoJ5YcmLoZOnJgVOSU32n804/bJvRdvtMxpmrZxPPdp2LOdfxU/hPZ9rZ7Sc7AjqOnfc7f/Rn1s/NF7wvNHV6dR75xeuXI13eXU0XfS62XPK91No9qfvE5aDLp6+EXvnpatTVC9firnVfT71+88bUG8qb/JtPboluvfi15Nf3txfeIdypvKt7t+ae+b2635x/26/0Vh6/H3q/80Hyg9sPeQ+f/S77fbBnySPao5rHVo/rn3g8OdYb3nvp6ZSnPc8kz973Vfyh98em507PD/8Z/Gdnf0Z/zwvpi6G/lr00fbn7b8+/2wYSBu69Knr1/nXlG9M3e96y3ra/S3/3+P2sQdLg+g/OH1o/xny8M1Q0NCThSrnqvwIYAKC5uQB/7QagZQIYXAKgTtH0impDNP2t2oP/ydf0k2rzBmg0BEjsA+DcADiwE8AhF4A+FSCBBpDiC+jEiaOfkb5O3YOqjKgLsI37Iaco57/1f5r+9DPdX46gYvWEL8f/AGFJhbRmY1wJAAAfo0lEQVR4Xu2dS3Acx3mA57GQlNxTFkHolDIBqCwsKIkPKYek4lRcigjioTguk3gwh1RSqUoikQIfso9SKJECpYqPKVeIBcCUZZt4UbF9SHKTRFIEsaASPFI5uESAdOWQa8DdmUn93TOz8+z+u3tmdvH4vOWyif37/f/d/Xf3v/rvn57QcOi4rzUHXUcVD/WlHYeucSrGqbajUGP1FpXNHSWnk//sThzyH2VKmoNLBdqx2LbMIzdcXXcE4aqwKqbrTkrfUSmc9dyn1dA13clASUpZ1YuMJsZADIyzDIodB2nJdiUs/SfdAoOFWfNcumSf3Mmi3xomwCiVTLPNsmp2vS5adKNUMkD2SbosmYiSSqyYr0qZ95SsSfrItmqWeP+apTajVLLrdateEx0bzZV16pZl7bAyF9zOJaqWumEYhuk4NszWKaYlbR7RDUPXTce22TsFEI8lAbKaaVu24wjP40KykX0M1JeUWcKM7lBZr4+EgXY2DNK/wnBlod9TUtUNQ9MNx1LKF4aVmwFvreRB8tVtywLJtC1UepnzaysG3HZmUKIto+umrhugpPVaelslN6KuG9QZ51gWc4wkiJOiE9maxdxHJCAoG1J2sAAG1NeqCU8Re0/WdNtKfAlgoGSTxxVpZ5iRpPooWGas8lNwZU5mR8oSxXMcu+7YoISks+Ff8B9PVtMNU3SacGyLTi+5y4ane9u2ab4GMQRC7D1Zt48M8f61d7isu3RlaEOYnVhf1xegG6bt2E6tJrHe82TrsI8QJIt8ZcpsGIbjWNa+LEAHeCqwQ7TrVt01BEIgZFO3YkTWrtdlxhWVtepyYyMky1xCRA9TMsxXCJV8XRNgi6/xfDxZmQPYLPJFETkwqNeEXZ4+ErL+SJFwxfk0T1Z4rxQos6qs3MG+xJ4lwzLL0awyZ3Yo6E4nLQvnVCxvJNyOmeFoDrP2qmWTOG8MiHAcboleZJ/ib6vsPjI0AWJOl6KBs/Gi82wg6FgWhn0rQmf2jaPcMMyG5Q0Lbq+wEnCafq9Jwv61GCX24BGipW+ZcUdanuCuckoU0R+AzEtZeRugvQtHe+D2nkSvFktJ9CgunZava6vDUGMVmj9T7lyIijPN684f9RluBFqbnPQLyc4fKPvsVvaMCcjdBjRXy3nb8fjfM7KJ6smoNZziYznMC1NWAfmFF2ogfnLZ494OzIDcSt/b/Zymab3Pw3/nwfWff4Z7BMlaEOZXfXU4i1nuhhZ93Htm6BVGaa/f/Dzpr5xbCTmjaxrrbpjyOp9jAMJ/Vs5NipZeBfR2P3fmjVepCciP3u7n3nz3E44OC9nyXQbauI8NppqA5dWvd1mr7Bpa1wSceePVM0Ov7pqG3mef1qQVTUAxk7/P/gS1z56E7Dv01jMBBU/+b777E2IC0IvdffbZNZBR31qrgI9/+L28d/7Byf/Nd3+ya3pzn33kaBUT0Nv93Mc//J5cHSS4fvMzchCwz45Gde2mKr8raAkTUOTif3n16+s//2x//9+S7D6VTKxRYcdLqPYMxA4028xSyarXbfFYayDb1mbbddHHv+D5+9Pf6+3qKGZEBid/o9RmmiXLEi4zBBpRkm2pmIWoUZIS/8+X5Y9pEpMKlVeQ5sYdDMfwwxYeUebUpHjtzAKRbwgSeR5K4ocMASTihXhxB2Vkmzj5k/h/MmV266sky4+zmIgfsxCnS6FxRmRLjk0fDMGfYOf1g++mjanrNz/3b/KQAG1mUDYGVj2EUImHJyKrezdH3Vog6puKSL5RPNlGH+GRzNdzB5KjAb1EQ3c5Vh03whq4srpA/I+Cj/3iO3/diy3n+LEDETMZrbNueG0FcUe80Y97NJqQLwaSeGp8R3q2w4QOERKjERXDI/jjJCrx8Hwk7vGq5OvL2vUa884dbbdQ62WSLzL+R7BspmlSHUTKBpEoM7kzCuam5BXC0hwYJQaJIIYZlgGIrE7nCr5skZO/pvnHfiEgZiEU2C8zT4MDg8RxLIe0lW6SmMvst2ScfDmqS3DLFiuzB+ItsGPbjm4LzBUQttMtm23bug2yhmFaiP5NROIGtW1buu2OSdF8G7KmadX51j1INvli26oxAFTaWaLMfsbeRkA3ISqmJRNrrSGLsB0tcuyHiFmYqpwJsnxF9lcQNEZjnRtzPYCrPrpp2prt1Ims4HVy3TBsx5KLDakSl65hpsTjUkjnq2uaaZigFvUaGZP87onMqFnFHRRCur406rF0mb3YgeIuQJ+GLLOpW+PYz5vZGj+ngR8fKrIuEj/T0mhn8Z8AyURWYl2Kh7GJcccVO3xnaBXf6EoL9rMUfP+6qNS3YFm/br4bXri2hV0NKnLxT479Pt9Td/4kOl5CJDfYZeEu45WqIricyhhu3RggXEA+rCZi3wtQalwK8fy9UtidP3Bl77E7P2QoiPcUWoL7ReQ4Tk6Hmzr79xC54kyItFoSzUe+/HTUlDAxEzDAOIgV5szQq+w35BkCk/9NMvnLtwnH5u5RONMN2tkvYaeoiubSoS2BUs1ElgFxvKx19ipAAP90tTH5DxU7+bsRKZRaVQ5uX4j7wkJI6s4+rU8LdG1mJiBIkZM/HPu999MWuPDLMD3IlTKbJpi2AuBaT/YiQ1F8zwPtp24CokPz4x98t7Cd//Lq12++99Pd0ZF+o/V2d/R2N25ML68+pA+7l1e/Xl59uDsqG1nllMkN8d7ujnLXweCfqmubmuNcn/2CWWtFb2IDP/dISaAYhOXVh/7/bhZ+IX3zp1gk/Q9OfShemeRGLz/PunOaOcFLrM2F55DjHIqDx3ToONJuThJ9SInDl8yZoVeojkUIGpo4XHNTmfvC/Y63z/m3qbfSOqK6+vDs5Z/F/1ru7hgbPJ5YvAiV2S9o3SPmA2EB2EEf4dJkuevg2OCxiAFKozJ3R9O0ydnbxA8rs8SbuDjkJR5Vpera5uQcpBxkbADKlla8P/rzH6WWldU6btalrHYjZ4ZeGWNGj8wQ4vn7Qmjxz9lz8VxavC1b8EJtnGSXay8Z/Ww9jDM2eFzT4L8nZ7+4fpM9PbqUu0LLCiTcgk3Ogu6TW4TsedjDCX1tbOj46OAxZGE0TRsdPD46eLwyd4fqHhZm0cpdB0cHj/WGlx5cRgeOQnkGjlbmbk/OixQm0CPpuThBszI6cGy0n9tKKWaIWXevO/QSsvvChNImQ/kV7ojJCroejqyWubhBkpIgMyrGlrNblP3XKB+984Zii40NHieG4DbSEOSAb/iQdW987do7Q+XAZgfP6MDRctfBs5dv4kXSuHZpCDntpwH6OXCsMn87Pm8r0LiaPXEeV0LeBJUO9GDEF4DsyxAfvZP64CwPerufQ66ZkZS7Ot567xPkl9UhFvOYov77jJGJtClWgL3ySaPc3XHtHX8ZLEO56+C1S0MqVkBo2c8FZmlHz9IKkOXSxIVBrIUKL69EKSlejchqKO8Rers7PnrnjWwr2zQrQJ4SgSHALKHIOCt3d0yo6T+l3HXwXyf/5ttjjD2wS3xOGx08RlfyGUITnCQ+gizQJy4MYPUfSJ65+ccl5Cus31HAsLz6MMlJs5Oorj10d7R0X5v04RlK1OrpzNDxzPWfMjZ47N+n/q5pje43GQto1kz03+faJcRqAkxUo0fz0H/K6MDRaxcH6cqI+2FDNzucL2FwbQCjODCwS6jBy2Ty5ueTyT8UEwI3VRC3IvF4FcDy6sPK7Odw6sabySRbKSBGtu5cv44SH73zxtnLP1dKQg5M6+hatvrvu/Hx3sHRgaOZz/9Byl0HJy4OnvtgTq4VfUb7jyimwJ2ygmR2IsCD53Mnx8JFuhUn/UMmXedf3+Msqvj7YqT+g1Xy1pPU60knhHLXQe6eix4x4FUiKzDGnTGt0WPtyOE2UlepWx5ZEWSa5FjOXdJX1zah5b0u4E7OcMQARZLfEXCziCPvDSSoXw3KhiInf03Tzl7+GffcO0Mw+j85e7u6thkp1fLqQ/9f6ME12xCMDR6LJ1KZuxMflL3kPCytjpXZ28vefZg0qrB64u2QmFTm7qRdtpmcvT2G27SXuzowd2MmLg5yO/Ts+7PxpKprm/4/jpElOltLR/uPBEWygpZhZX0rKUHMMiyVhjtQNPxgEIRs5A1BA7PUNnFxsNzZnlVjsVmGOyqwWjZLTxklP0RkavE8Qq2MqG+DscFjbBNAZ36uSZqcvW2W2sYGjw33vcio47VLQ384+g/BL4CzA+rbFqgvMMpIRdeDypBcX4XZB2ZaYvIYIZeuz96eWlyauNDfc+gAo6SjA0fPvj8b/wIts1OvW/Uad3ddXds8RxKh3WyW3FC6kff/1JJyNxRjg8fGry6qxA7wqa5tTi18ibFxaWXm4poA5ZCJ7PCStKMTbNXh559DOXUyYnL2Nlkn67H6IoJveeUXbSu2/ntF4kPDflXm7y6vfv3h+X6GQG93R8SgkJiF3D5KRiDcGA7k9R6a7/iHi1fOnWDMEHRajihJo8xki8beAlTmySrJG54kJJwB4fOSt3d6Zf5udX1r4sJAWnV7Dh3o6Wy//x+/xrVHKlPzdyvzd9mJ0FKT6L8QDpe/Iw0ROBGg4QchvJRtiZYbJ5swZZwZOl6Y/pPJ/2Zl9jZtI9MwvVaz6Gq24TblnQjg6uuC1H+uDzlY5uX//LrCvCE3NnA0mCANLJVz/2KJ63/aKYxpQi9Rq4dN3aNRX8sa7WcdAVbm71bm7ga9+IZRMmB4QCi9JO8+UF3bZJdqpO9FiKaZ8sFUp7q2VZn/knG8QI5kDY18dLNkkA/cRff/kYTzZH7IV2gHOI6lObaukzCm6WdjiX9CykKBvZQPPw/H45gdciZU5u6co9s8rwQQwA8aSzdMcIiSlvA+Sd0WLIZtWzRKqkHivbLhmgB38Ylo9GCZJ+fuMBaH5e4OuHvXOKvThcocQUU2TpK3MtkAQjBLElH7wcZj9ko4YvJgU2dbmm0bpI8YSwDQ5JjrzrYtovyc/q0wu6Cns524DNJsO5+3ryywFTGYuGM71GCBwnsdT6Zd/of+wANYPsd26k+eWBCgji8WsZoIWQoIjg0ev3ZJ9Xoskura5tnLN+PDjoZbrD/Zltiw4WXZrjtR130kX/b1uIjpwZc5jopsBCFXeTBf/q2bsA2l82Gt9uQ0029STfKu0Xxr4bGRqBJvM8//Rk6+LG0Apua/5Lv4yDdoFoZhgOl6sh0JMBlMJK0w7omAhCb44GV7uztGB45yD7eygrHnxJc5Dl6W7ToWNQHxfOmRVWJzRf4dX2aV+nIRqnKwzNTHjqwsPhR/xCRRhREKxVld2yp3Ze/Jnl64JxTOi8zcyXBNSWGHgvqZwaNCL8MUOXv5JsaPioTbjokwdgHUK+EilzrZkUocI2cPrvxBlxsSXMIsGNdspubvKh5qsk9EpU3D9MI9ZPvwGgjVfq4vALEVVfrOtUtDhel/dW3z22M/ylD/AfEGYr+Eg5VtYK+O7fIw7HPEAq2Dv8bkElqNumOKcS874tVMJ7GynFXY3B0H3MDiXRvouemFL5mlak9ef2cGu/AoSpqD8k9KA7cmL6Uen2ROZfbO5OwdrnkUhbcqc/iXH8MUqJ+tQmXuToKpo3f4EVTXt1iNlngaxky43A17KAM3VabB60d0MIUA1bXE+z95UcLGe5BidPDIyEAGF54xVFc3K3N3q6ub0RqhBhgXdioJd2TZLo8CTkN7uztW1t2IV3G4esf9QktBTsiifcSOBTJxvriZSYiUK4DikDUOVywSMoQvgKTc1T4ycER6OyRKZe5uZZacHu+skZs7jA7l9jX3CwKo78uqYM4Kmk6yotzVLqPP2IbPZqyrxgtIZHTgyMjAy1m1Ixs42p1F3aDMkEgfYd7JFA9vjbpPK7KyvoWZujMk4xOBgif/qTl6tQt0Mlc95NnbhLeGe0cDdVwMzUR/Sq691lPUw5MdTXAjoNodMPln8dQZydsfzJMLf/B1nDdOvoIQJpOFw7MRTUBt7S1w2Rz9QykpbYjsFm54rPgXuCL5w3Mkq6GaOhwFBOMFILsimQ/P9xc278G7rsjFLLaGgpFQqh13kcGzEc2ArcXsFkM76tGkvLkRkWcgEMh4F4FvvWSIvzCDjUC56yD74VoeMN5pCVFd3xK6tZpCwiqEcW8nejWde0OFZ7/SJgPGrpK94dwdGrUC54jJV/eqa1vekb7wWU8YpriqjhZBqbGCdXTccjpK8fqf4XIDnpp2tqsHe4qzvLaZ9iA/+rg13QTQIcT5KRLyAquIwbKLKHe1j1+B4/d8mw53LMde3uRN4ERABxsgSobauKOJ6yBHK8M6y9Fgzp93CJwW4SEuLnMgJ0irWxCEeTFCdzvF70pW17emmHckWx9yDONuVWX/h/CTsN6ujuDVVF5XcTqm9RvZf9Mm28IIMxhPmgnsEXZGy6VDXTZJHww03YY7kCwCxJcBGjy3mBIP6pDGSP+RkZPF3SmYJlGZFG25QzZREVaYsfdGSIS5HaG6O4TEq7gsFR/pf3nlymLutRO0MrphPvXbv2XV61atxi1b0KFjGEbb009rmlbHyRKrDIVruAPNp9rMkonMO4LZ5sVaSy93mkvLj3n2rd/9neH+I4UFEZy5tfTPv6jCK0vBTgrHloNHmmA7kxLhvG/FrWyDCUvHh4vHw+NaveAXzFLJLLVZ9RrjUSpnIYOrbHRcKeRrlkprv/7flY1HaaEHGbcGsPkmdXpIF8R9ATq8VrY0yxa6INT29NMQMoDov2MJBP6CEwFaCwNCJZkOiZUi+vsiJAJXiSubeH8ERE3TcZzhvhdPn2BFxcyQ6vrWzOLSV//9P9QSStRXN0okrox30OXdTIoMiemFLxm+ktH+o0KrJwPiGpk2CaSjafpI/xHGIJ5euBt8bRKRFWpMTxYqXCQq+RJZiIJ3Y/F+z7nU6KM9nQkXeH1ZOjoYqjh88qWezkjiEHQKBB0I+7GyIfPgxzAMS0SNNU2rbW9TKyAh624E9FJJJ2GwnBqNGiSAbiJlE5LVjVK56+D3Xyu/8M1vCGSpQHV9a/zKIjXz1GoK15cElovIJjZZde0Ro6SwEF3fgsA1mO2XrukQS4/ka9U1XR/pZ22Xxq88CtYrqczYXtbJwCL15S9N08FUMoRKvkQW2oq927p6vm/8ymLEa+jLkrHBYvjkS4w/Q7LYNk6BeVocWh62wWCWw30p7FhuPDydDDIhVGRf+OY3/v5v/7gw/R+/snj+yiK0HcSlg8ChYPIFfYFJsg2XTAS2U3qk/2XUUpF+yXZIiFgd4uExb2FOQdjJEBBZjq5biDIT3WBNUMH1RVxWinRtSOkAqC0J46ubiBe94USIrAUvgU2D1wUvMWQZNWXr/41Pl6VaCSB9RdZcYDadtE/Qc+dYFjXTDVm+A9bdm7mV1E0TdAJij9VEjwWMkulIyV4dP/HBudelW0qIlfWt8auLsDAjY0U3Dcex67VtC2bURBuQGktCJzuXeu0JrNbcrzXSiDA1z4oA09PZTq0ABzodkCjR9Sfbp17vZY8/GnbKx5O1SKxEzswWh+QrKevDuNqQ1tAwjUM8vCd23fIaOJVIIkTWsbZBdnphKV2OdAEE+Wv0d1A2bRcwfPIldhdUIGiFDKBK9VrqeEqntr1d296OOOOYAVFc3DnQrtXsWt2xIYyK6CGDXa/bdZDFz6Y9ne1X3u4r7BXH9MK98au3Vtbp2hg+Vt2y6pa/r06LFZ0IeEzrdddO81hZ32LHgRo++dKvfvyXmKag+Z7ue5Gr//FCCZWZ/H4Z2CaajqhsVqjkG5TFdMGV8RN+F3Dz5eq/QOSvGBDXmncG3IgR7EEnf+SYjJDtbwqi9nvQgsy4rhmysv5oeuHeyvqjzJ8ShhMM/r/oindq/l5PJ/y2BKNeV8/3TS/cq649YqxayZLhRXY65Iz2XtS7kbIGhzg86aUa6X95pP/l6vpWWpHi2w0WAs+Osmd6gdMFMCeNt9Ohwu6C4ZP8LlAxAcUTfCMQHCnpO7dU+D/I09N5YLjvcMyJmhfTi/fdRSD8UoLUqRRvVFPIrozVYlPzS1fPc+LMkrkFbBZZrTT26uWudtpimHYj9Y2WJG01izl2Kne2J5oJmFpFBgndfiU3J3KsIb+WwvTC0pVxfhfQ3+1b2YAuoB1BW57+QBBmpE4v3lMsqgDMNsH0b/xnRRWamZchHPv1HRaongIw+S/e97uQDD/UCgWn8lEiS4x4Iz7YeDy9sDR8kn/qSdYLoPCYL0eYXliaXliKn8Cn7cOn5u9dPX9CoZmzAOUOBXjjiwPdDrD3UJ7Ct7va3sdLNMbM4tLMwlKoqAoqxYXfJpzc4c+BZ0KKpL8w6Ok8cPpEL2YSy4SV9UcXJv4lGkNM5gEEB795YQ3A6+npxSVNBzvIS1WS6cUlmkUcYv8SLCCd6+Th1jmM3O0g30YI5pYAXZ9jrIAcM4tL0S0A2sDlAip3uBrkjxql7ZqT8sqop/PA++dey6WGSVyY+IXn9gtCfCzq64BEIGWeASDMLNzXNT2PpdDM4n2aeGIByd3F5D8h1yYp9W4lcIOXrtKH+1jn+XIk6L8U9KcCpUQlCboDlTIGCxBL4P1zr/UcelayaIKsrD+6cWv5AfH8xSDqr1Q/JujXFdMLSyvrjz54+0/Y6Qkx47s80kj3hU4vLPlbD2FE2zPx+xnZZZavIczMwtID6IIsd0BZ6X9TkAgZkj6gAvQcevZU3+HC9H/m1v2ZxfuQf5rLSe4JFAJUcwRYWX/02l/8ePhkBp6RlfVHMyGXRzLs9eCFDz8lhRHdoYhGyE/+vuzbNCVIF/zj8MmXxGsdBbrgFpwjCBvEliFiAtjjObhliFjv0Gr49InDp070FlPHlY3HNxbvr2w8Zs7yGc01AeJudyFg306Q3hfA5E8T4c7GvNr7O1h1lcgc/wcCMl8eq9f64sSn1OWcts9qNuyR4e6d3GdCjLGdOrVEgfxeOPTsqRO9LxS1+L9xa5lO/jwtINsUniaE4KUYbjKRb3vM3IKSz9y6f7rv8AuHnk170BZhZePRjcVl6slztYJXL17NofDUmkwvkn3BoQO0RRn9+GDjMfyOfZjAEUyUxO97oZ+ZFWhsjHVG+lCYWHm4TC/e1zUwpqdFjqvIltM/b2KfyyVv6x80HLFR8QcbvxF9t5auovT3xTnor//VP/G+g+XUid5Trxc0+T/YeDxzaxkGFgrYBvA0RRV+Y/MAQ+C9PPPVj9aRjv7E+hZRt9zAdEuRc2xP5wG/5SNdEOwILCiffF6A/SnMBMDk/3pxk/+DjccXr/1SpOVyVBN1zVckx7rtTTLtUVX7pVAYYn/48hA7EPG1eMCPxpz6wqEDl9/6TmGj5eK1X6Infx/0wZ0ceS8weEu5zA88VQcuGr79aupE2mQU685XfwB7NQiu2IYGeiP5wvT/wcbjG7eWv9p4jKtaBDFXgBh5ps0l5wPPfRRQ1OFCaEQQhthjz0DsMatWryfF/0oM+1Oc5+/T6o1b5A12YNHCLXMDJ3prQUA2Rky2YQO45inTfAHkuRorX16hfdl6DRXTLghblu2nNQzjqWee0XSlfNPGM4Os+siCADwCRPPl9UtiOwfqi5J3VwFPPePFHoMnw1bi1oAoUXTJ+2Dj8Se/+urPvvMtgYqioQv+r/7rNzQAQ6RUTz3zNA2AYSWXOVh/8gQzQFAWnlhi9kIeSbI8p3uirGBwqFC+AVnMTBNuKxu19/OAiFSm284yMe2YsuSkJnmkuvnqml0TjqUXqq9gHL4MZcmMhR3u4XFleYIo+fDYsP1cMeNa7/vrSVpGagVsCEpRE314rC5rWZL5eoE02GVOeClDW40E4ZCpb1hWwBmQab4eiPxV8qXaaFu2VRNuq2bJqtQ3M1mIqInSYV8HsxuTVP/5ubsbgRLEHotEzoiTPNCIrCSFyUbMYamtzT0x8cIv4InLxjYZqeDaOZl0Wf4PGoIst3tT8yW/PRv8oClhZFPsF8hGol+hUasvu61YSkXyDYT8wD0eocR1AanDVJYGifIDUKGbytsIOI5lmtDiEHPNsfEbAQhXZlm0t2xLKG4JlNK2bCrrB6jDY1uWic032iK2ZdOIizbETORHOggSl9V17k9+uYiUOUq6LL+/1errtLWR0LLQvaJtxZVNXcDYlt1G+kgq3yz7N58xie9fPirjqnFB+Mn2NtVJfoYxpGRp3zu+LGbfEkTXtfqTJ9QG8Ta3CSpa+z9SX6nY2PuyeFTbSodwrfjsfIL5Cg0tGFdUF8BpIpZzs2QhjrjseC5R5XFsqiSstk5bloAkkePpYQLKsuQFIL+joo5Mh/zsQdzFiCEu6ziwEJCTxZNtmRG4w983n4h2juIQmHmlXkGwqSCvXRNLpVLmgMURNAAkuLRX2YJlsTN3XFcaqwBy8i9c7jC87momilVjQTYCrPT5NkoB3i+P77NrwTsLGIReCqqMVMRA5CphK1sQdbjVlwTviWgKKoNqnwJwNwKYH7FXg7OKRFgQJXIeiHmp966g1Rsn57GRKxm0bXAjoJicmK84QiZLGgZcT8dOBuuJYKLY+6nwfAGqSHgodj1CqiwRNSgZgZOxZpCriYG7hzh3YB5Ql2geKWeC0HDcR4hMzF9jI6AIOMTUejvv6SI/svCkykNyF3OjqHWUGMo+Zg5F1qXFUFQ4l8x8AdzicIcpNwUVuLkrslsGYvariVy9lbku7vYIWa4C2E3G1vD8VTT7wY0n79plh5JDJ4VcbfveJasRvVd8AbubVlYywT2KMFlpwp4lMxPAvaXHngklvImRcY+JQpeK2FZ6t5GzBcm3cRULzx2Wu62zY/w/Rmi97iKgAkkAAAAASUVORK5CYII=" alt="ether" width="171" height="50"><span class="ld">deal desk <small>concept</small></span></div>
+<a href="#dashboard">Dashboard</a>
+<a href="#analytics">Analytics</a>
+<a href="#inbound">Inbound desk <b id="n-wait" hidden></b></a>
+<a href="#deals">Deals</a>
+<a href="#deployments">Deployment center <b id="n-dep" hidden></b></a>
+<a href="#companies">Companies</a>
+<a href="#contacts">Contacts</a>
+<a href="#tasks">Tasks <b id="n-task" hidden></b></a>
+<a href="#team">Team and access</a>
+<a href="#setup">Deal sizing and priority</a>
+<div class="sfoot"><span id="st-db" class="dot">Saved data</span><span id="st-ai" class="dot">Claude</span><span id="st-mcp" class="dot">Gmail and Firecrawl</span><span>Concept by Bhupender. Not an official Ether product. Companies and people are fictional samples.</span></div>
+</aside>
+<div>
+<div class="top">
+<input id="gs" type="search" placeholder="Search deals, companies, contacts" aria-label="Search">
+<div class="res" id="gres"></div>
+<div class="r"><label class="asb">Viewing as <select id="as-who"></select></label><claude-people></claude-people><claude-share></claude-share><button class="b" id="new-deal">New deal</button></div>
+</div>
+<main>
+
+<style>
+.dfil{display:flex;gap:8px;align-items:center}.dfil select{width:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{padding:16px 18px}.kpi b{display:block;font-size:30px;font-weight:500;line-height:1.1;margin:4px 0}.kpi span{font-size:13px;color:var(--mute)}
+.kpi.hot b{color:var(--red)}.kpi.acc{background:var(--grad);color:#fff;border-color:transparent}.kpi.acc span{color:rgb(255 255 255/.8)}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:16px 0}
+@media(max-width:980px){.lead{grid-template-columns:minmax(0,1fr)}}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.fun{display:grid;gap:7px}
+.fr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.fr u{display:block;height:22px;border-radius:5px;background:var(--brs);text-decoration:none;position:relative;overflow:hidden}
+.fr u s{position:absolute;inset:0 auto 0 0;background:var(--br);border-radius:5px}
+.fr em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+.cols{display:flex;align-items:end;gap:10px;height:170px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end;font-size:12.5px;color:var(--mute)}
+.cols u{display:block;width:100%;max-width:46px;border-radius:5px 5px 0 0;background:var(--brs);text-decoration:none}
+.cols u.c{background:var(--br)}.cols b{font-weight:500;color:var(--ink);font-size:13px}
+.scale{position:relative;height:150px;margin:6px 12px 0}
+.track{position:absolute;left:0;right:0;top:102px;height:2px;background:var(--line)}
+.tick{position:absolute;top:96px;height:14px;width:1px;background:var(--mute)}.tick span{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap}
+.sla{position:absolute;top:2px;bottom:40px;border-left:2px dashed var(--br)}.sla span{position:absolute;left:6px;top:0;font-size:12px;color:var(--br);white-space:nowrap}
+.pt{position:absolute;width:16px;height:16px;min-height:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--ink);background:var(--card)}
+.pt.r1{background:var(--br);border-color:var(--br)}.pt.r2{background:var(--ink)}.pt.w{border-style:dashed;border-color:var(--red);background:var(--card)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.feed{display:grid;gap:12px}.feed>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.li:last-child{border:0}
+</style>
+<section class="view" id="v-dashboard">
+<div class="vh"><div><p class="mute sm" id="d-date" style="margin:0 0 6px"></p><h1 id="d-title">Loading…</h1></div>
+<div class="dfil"><label class="sm mute" for="d-own">Owner</label><select id="d-own"></select></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="lead">
+<div class="card"><h2>Pipeline by stage</h2><div class="fun" id="funnel"></div><p class="sm mute" style="margin:10px 0 0">Bar length is deal value. Light bar is the open value, dark is weighted by stage probability.</p></div>
+<div class="card"><h2>Speed to first reply</h2><p class="sm mute" style="margin:-6px 0 0">Each dot is a deal. Click one to open it.</p><div class="scale" id="scale"></div><div class="leg"><span><i style="background:var(--br)"></i>Tier 1</span><span><i style="background:var(--ink)"></i>Tier 2</span><span><i style="border:2px solid var(--ink)"></i>Tier 3</span><span><i style="border:2px dashed var(--red)"></i>Waiting, at its age</span></div></div>
+</div>
+<div class="g3">
+<div class="card"><h2>Forecast by expected close</h2><div class="cols" id="fc"></div></div>
+<div class="card"><h2>Inbound by week</h2><div class="cols" id="wk"></div></div>
+<div class="card"><h2>Inbound by source</h2><div id="srcs"></div></div>
+<div class="card"><h2>Pipeline by owner</h2><div class="fun" id="own"></div></div>
+<div class="card"><h2>Deals to push this week</h2><div id="push"></div></div>
+<div class="card"><h2>Needs attention</h2><div id="attn"></div></div>
+<div class="card"><h2>Recent activity</h2><div class="feed" id="feed"></div></div>
+<div class="card"><h2>Most requested use cases</h2><div class="fun" id="uses"></div></div>
+<div class="card"><h2>Inbound by company size</h2><div class="fun" id="sizes"></div></div>
+<div class="card"><h2>Win and loss</h2><div id="wl"></div></div>
+<div class="card"><h2>Deployments</h2><div id="dash-dep"></div><p class="sm" style="margin:10px 0 0"><a href="#deployments" style="color:var(--blu)">Open the deployment center</a></p></div>
+</div>
+</section>
+
+<style>
+.ib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.qi:last-child{border:0}
+.msg{font-size:14px;padding:8px 10px;border-radius:8px;background:var(--brs);margin-top:8px}.msg:empty{display:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);margin-bottom:14px}.steps span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+</style>
+<style>
+.an-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.an-f select{width:auto}
+.stk{display:flex;height:24px;border-radius:5px;overflow:hidden;background:var(--soft)}
+.stk i{display:block;height:100%}.k1{background:var(--br)}.k2{background:color-mix(in srgb,var(--br) 55%,var(--card))}.k3{background:color-mix(in srgb,var(--br) 22%,var(--card))}
+.sr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.sr em{font-style:normal;font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.cv2{display:grid;gap:0}
+.cvr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.cvr u{display:block;height:26px;background:var(--br);border-radius:5px;text-decoration:none;margin:0 auto}
+.cvr b{font-weight:500;text-align:right}
+.drop{font-size:12px;color:var(--mute);padding:2px 0 4px calc(9.5em + 10px);text-align:center}
+.drop.bad{color:var(--red)}
+.hm td,.hm th{text-align:center;font-size:13px;padding:8px 6px;white-space:nowrap}.hm td:first-child,.hm th:first-child{text-align:left}
+.fcat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fcat div{border:1px solid var(--line);border-radius:8px;padding:12px}.fcat b{display:block;font-size:24px;font-weight:500}
+.lg{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+<section class="view" id="v-analytics">
+<div class="vh"><div><h1>Pipeline analytics</h1><p class="mute" style="margin:6px 0 0" id="an-lead"></p></div>
+<div class="an-f"><select id="an-own" aria-label="Owner"></select><select id="an-tier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select><select id="an-ind" aria-label="Industry"></select><select id="an-src" aria-label="Source"><option value="">All sources</option><option>Website form</option><option>Email</option></select></div></div>
+<div class="kpis" id="an-k"></div>
+<div class="lead">
+<div class="card"><h2>How deals move through the stages</h2><p class="sm mute" style="margin:-6px 0 12px">Deals that reached each stage, and the share that went on to the next.</p><div class="cv2" id="an-conv"></div></div>
+<div class="card"><h2>Forecast category</h2><div class="fcat" id="an-fc"></div><p class="sm mute">Commit: Proposal and later. Best case: trial and workshop. Pipeline: earlier stages. Values are weighted by stage probability.</p>
+<h2 style="margin-top:18px">Where the value sits</h2><div id="an-big"></div></div>
+</div>
+<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">
+<div class="card"><h2>Value by stage and tier</h2><div id="an-stk"></div><div class="lg"><span><i class="k1"></i>Tier 1</span><span><i class="k2"></i>Tier 2</span><span><i class="k3"></i>Tier 3</span></div></div>
+<div class="card"><h2>Time in stage</h2><p class="sm mute" style="margin:-6px 0 12px">Average days since each open deal entered its current stage, and how many have gone quiet.</p><div id="an-age"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Industry by stage</h2><p class="sm mute" style="margin:-6px 0 10px">Open value in each cell; darker means more value.</p><div class="scroll"><table class="hm" id="an-hm"></table></div></div>
+<div class="card" style="margin-top:16px"><h2>Owner by stage</h2><div class="scroll"><table class="hm" id="an-ow"></table></div></div>
+</section>
+
+<section class="view" id="v-inbound">
+<div class="vh"><div><h1>Inbound desk</h1><p class="mute" style="margin:6px 0 0">Every enterprise email and "Talk to our team" form lead becomes a scored deal with an owner and a reply target.</p></div></div>
+<div class="steps"><span>1 Capture</span><span>2 Parse</span><span>3 Verify</span><span>4 Score and size</span><span>5 Route</span><span>6 Draft reply</span></div>
+<div class="card"><h2>Waiting for a first reply</h2><div class="tools" style="margin:-4px 0 4px"><select id="q-src" aria-label="Source"><option value="">All sources</option><option>Website form</option><option>Email</option></select><span class="sm mute" id="q-sum"></span></div><div id="queue"></div></div>
+<div class="ib">
+<div class="card"><h2>Log a website form lead</h2><p class="sm mute" style="margin:-6px 0 12px">Same fields as "Talk to our team" on ether.dev. In production the form would post straight into the desk.</p>
+<form class="form" id="wf"><div class="f2"><label>Full name<input id="w-n" required></label><label>Job title (optional)<input id="w-t"></label></div>
+<div class="f2"><label>Work email<input id="w-e" type="email" required></label><label>Phone number (optional)<input id="w-p" placeholder="+91"></label></div>
+<div class="f2"><label>Company name<input id="w-c" required></label><label>Company size<select id="w-s" required><option value="">Select a range</option><option>1–50 employees</option><option>51–200 employees</option><option>201–1,000 employees</option><option>1,001–5,000 employees</option><option>5,000+ employees</option></select></label></div>
+<label>Anything else you need us to know (optional)<textarea id="w-m" rows="4" placeholder="What do you want your first team to build, or which systems do you want to connect?"></textarea></label>
+<div><button type="submit" class="b" id="w-go">Create deal</button></div><div class="msg" id="w-msg"></div></form></div>
+<div class="card"><h2>Add an inbound email</h2>
+<form class="form" id="paste">
+<label>From<input id="p-from" placeholder="Name &lt;name@company.com&gt;, Title"></label>
+<label>CC<input id="p-cc" placeholder="Comma-separated"></label>
+<label>Subject<input id="p-sub"></label>
+<label>Email body<textarea id="p-body" rows="8" placeholder="Paste the full email, including the signature"></textarea></label>
+<div><button type="submit" class="b" id="p-go">Create deal</button> <span class="mute sm" id="p-mode"></span></div>
+<div class="msg" id="p-msg"></div></form></div>
+<div class="card"><h2>Pull from Gmail</h2>
+<form class="form" id="gm"><label>Gmail search<input id="g-q" value="newer_than:30d (Ether OR enterprise OR demo) -in:sent"></label>
+<div><button type="submit" id="g-go">Search inbox</button> <span class="mute sm">Point this at the enterprise inbox address</span></div><div class="msg" id="g-msg"></div></form>
+<div id="g-list"></div></div>
+</div>
+</section>
+
+<style>
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:var(--soft);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:300px;scroll-snap-align:start}
+.col.over{outline:2px dashed var(--br)}
+.ch{display:flex;justify-content:space-between;font-size:13.5px;font-weight:500;padding:2px 4px}.ch span{color:var(--mute);font-weight:400}
+.cv{font-size:12.5px;color:var(--mute);padding:0 4px 4px;border-bottom:1px solid var(--line)}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;box-shadow:var(--sh);cursor:grab;display:grid;gap:6px;font-size:14px}
+.dc:hover{border-color:var(--br)}.dc.drag{opacity:.4}
+.dc .r{display:flex;justify-content:space-between;align-items:center;gap:6px}.dc .r .chip,.dc .r .av{flex:none}
+.tg{display:flex;gap:4px;background:var(--soft);border-radius:8px;padding:3px}.tg button{min-height:34px;padding:4px 12px;background:transparent;border:0;color:var(--ink)}.tg button[aria-pressed=true]{background:var(--card);box-shadow:var(--sh)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.tools select,.tools input{width:auto}
+</style>
+<section class="view" id="v-deals">
+<div class="vh"><div><h1>Deals</h1><p class="mute sm" id="dl-sum" style="margin:6px 0 0"></p></div>
+<div class="tg" role="group" aria-label="Layout"><button id="lay-b" aria-pressed="true">Board</button><button id="lay-t" aria-pressed="false">Table</button></div></div>
+<div class="tools"><select id="f-tier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select><select id="f-owner" aria-label="Owner"></select><select id="f-src" aria-label="Source"><option value="">All sources</option><option>Website form</option><option>Email</option></select><select id="f-open" aria-label="Status"><option value="open">Open deals</option><option value="all">All deals</option></select></div>
+<div id="board" class="board"></div>
+<div id="dtab" class="card" style="padding:6px 10px" hidden><div class="scroll"><table class="stack" id="pl"></table></div></div>
+</section>
+
+<style>
+.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}
+.fde{display:grid;gap:8px;align-content:start}
+.fde .nm{display:flex;gap:10px;align-items:center}.fde .nm .av{width:36px;height:36px;font-size:13px}
+.cap{height:8px;border-radius:99px;background:var(--soft);position:relative;overflow:hidden}.cap s{position:absolute;inset:0 auto 0 0;background:var(--grn);border-radius:99px}.cap s.hi{background:var(--br)}.cap s.ov{background:var(--red)}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 16px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}.flow b{display:block;font-size:24px;font-weight:500;color:var(--ink)}
+.flow div.on{border-color:var(--br);box-shadow:inset 0 -3px 0 var(--br)}
+@media(max-width:760px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dots{display:flex;gap:3px;margin-top:4px}.dots i{width:14px;height:6px;border-radius:2px;background:var(--line)}.dots i.d{background:var(--brs)}.dots i.c{background:var(--br)}
+.st-ok{color:var(--grn);font-weight:500}.st-bl{color:var(--red);font-weight:500}.st-wt{color:var(--br);font-weight:500}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pl .card{padding:14px 16px}.pl p{margin:4px 0}
+.disc{font-size:12.5px;color:var(--mute);margin-top:10px}
+</style>
+<section class="view" id="v-deployments">
+<div class="vh"><div><h1>Deployment center</h1><p class="mute" style="margin:6px 0 0" id="dp-lead">Forward-deployed engineers take each account from scoping to production.</p></div>
+<div class="dfil"><label class="sm mute" for="dp-f">Engineer</label><select id="dp-f"></select></div></div>
+<div class="dk" id="dp-k"></div>
+<h2 style="font-size:17px;margin:22px 0 10px">Forward-deployed engineers</h2>
+<div class="roster" id="dp-roster"></div>
+<h2 style="font-size:17px;margin:22px 0 10px">Deployments by stage</h2>
+<div class="flow" id="dp-flow"></div>
+<div class="card" style="padding:6px 10px"><div class="scroll"><table class="stack" id="dp-t"></table></div></div>
+<p class="disc">Compliance items are a starting checklist drawn from each client's industry and hosting choice, not legal advice. Confirm every item with Ether's legal counsel and the client's compliance team before go-live.</p>
+
+</section>
+
+<section class="view" id="v-companies"><div class="vh"><div><h1>Companies</h1><p class="mute sm" id="co-sum" style="margin:6px 0 0"></p></div></div><div class="card" style="padding:6px 10px"><div class="scroll"><table class="stack" id="co"></table></div></div></section>
+<section class="view" id="v-contacts"><div class="vh"><div><h1>Contacts</h1><p class="mute sm" id="ct-sum" style="margin:6px 0 0"></p></div></div><div class="card" style="padding:6px 10px"><div class="scroll"><table class="stack" id="ct"></table></div></div></section>
+
+<style>
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.tk:last-child{border:0}
+.tk input[type=checkbox]{width:20px;height:20px;accent-color:var(--br)}
+.tgrp{font-size:13px;font-weight:500;color:var(--mute);margin:16px 0 2px}.tgrp:first-child{margin-top:0}
+.tadd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px}
+@media(max-width:760px){.tadd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-tasks"><div class="vh"><div><h1>Tasks</h1><p class="mute sm" style="margin:6px 0 0">Deal next steps and your own to-dos, by due date</p></div></div>
+<div class="card" style="margin-bottom:16px"><form class="tadd" id="tadd"><input id="ta-t" placeholder="New task" aria-label="Task"><input id="ta-d" type="date" aria-label="Due date"><select id="ta-o" aria-label="Owner"></select><select id="ta-deal" aria-label="Deal"></select><button>Add task</button></form></div>
+<div class="card" id="tasks"></div></section>
+
+<style>
+.as{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.as label{display:grid;gap:4px;font-size:14px;margin-bottom:10px}
+</style>
+<style>
+.mx select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
+.mx td,.mx th{white-space:nowrap}
+.rolecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.rolecard div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.lv-e{color:var(--grn);font-weight:500}.lv-v{color:var(--blu)}.lv-n{color:var(--mute)}
+.lock{text-align:center;padding:60px 20px}
+.asb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.asb select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+</style>
+<section class="view" id="v-team">
+<div class="vh"><div><h1>Team and access</h1><p class="mute" style="margin:6px 0 0">Assign roles and choose what each person can see or change in Ether Deal Desk.</p></div></div>
+<div class="card"><h2>Roles</h2><div class="rolecard" id="tm-roles"></div></div>
+<div class="card" style="margin-top:16px;padding:14px 10px"><h2 style="padding:0 8px">Members and module access</h2><p class="sm mute" style="margin:-6px 8px 10px">Edit can change records, View is read-only, None hides the module. A change here overrides the role default.</p><div class="scroll"><table class="mx" id="tm-mx"></table></div></div>
+<div class="card" style="margin-top:16px"><h2>Invite a team member</h2><form id="tm-add" class="tadd"><input id="tm-n" placeholder="Full name" aria-label="Full name"><input id="tm-e" type="email" placeholder="Work email" aria-label="Work email"><input id="tm-t" placeholder="Title" aria-label="Title"><select id="tm-r" aria-label="Role"></select><button>Invite</button></form>
+<p class="sm mute" style="margin:12px 0 0">Access is applied in this app for whoever is selected in "Viewing as" at the top. In production it would be enforced through the company's single sign-on and database rules, the same model Ether uses for its own roles.</p></div>
+</section>
+<section class="view" id="v-locked"><div class="card lock"><h1 style="font-size:28px">No access</h1><p class="mute" id="lk-t">Your role does not include this module. Ask an admin to change your access.</p></div></section>
+
+<section class="view" id="v-setup"><div class="vh"><div><h1>Deal sizing and priority settings</h1><p class="mute" style="margin:6px 0 0">How deals are valued, scored and forecast. Changes apply to every deal and are saved for the team.</p></div></div>
+<div class="as">
+<div class="card"><h2>Deal sizing</h2><p class="sm mute" style="margin-top:0">Placeholder prices: Ether has not published pricing. Replace them with the real price book. A deal's own amount, when set, overrides the estimate.</p><form id="sz"></form></div>
+<div class="card"><h2>Priority score</h2><table id="wt"></table><p class="sm mute">Tier 1: score 75+ or 5,000+ employees, reply within 2 hours. Tier 2: 50 to 74, same day. Tier 3: under 50 or under 1,000 employees, nurture.</p></div>
+<div class="card"><h2>Stage probability</h2><table id="pr"></table>
+<p class="sm mute">Need sample data? <button class="q" id="load-sample" style="min-height:32px;padding:3px 10px">Load sample deals</button> <span id="ls-msg"></span></p></div>
+</div></section>
+
+</main></div></div>
+
+<style>
+.dr{position:fixed;inset:0;background:rgb(15 15 15/.3);display:none;z-index:20}.dr.on{display:block}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(100%,920px);background:var(--bg);overflow-y:auto;padding-bottom:40px;box-shadow:-10px 0 40px rgb(0 0 0/.15)}
+.ph{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:16px 22px;display:flex;gap:14px;align-items:center;z-index:2;flex-wrap:wrap}
+.ph h2{font-size:24px}.ph .x{margin-left:auto}
+.ph .sc{font-size:30px;font-weight:500;color:var(--br);line-height:1}
+.stg{display:flex;gap:3px;padding:12px 22px 0;overflow-x:auto}.stg button{flex:1;min-width:84px;min-height:34px;font-size:12px;padding:4px 6px;border-radius:4px;background:var(--soft);border:0;color:var(--mute);font-weight:500}
+.stg button.done{background:var(--brs);color:var(--br)}.stg button.cur{background:var(--br);color:#fff}
+.pb{padding:16px 22px;display:grid;gap:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px}
+.f{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.mail{white-space:pre-wrap;font-size:15px;background:var(--soft);border-left:3px solid var(--br);padding:10px 12px;border-radius:6px;max-height:260px;overflow:auto}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.v{font-size:12px;color:var(--grn)}.nv{font-size:12px;color:var(--mute)}
+.sb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.sb u{display:block;height:9px;background:var(--soft);border-radius:99px;position:relative;text-decoration:none}.sb u s{position:absolute;inset:0 auto 0 0;background:var(--br);border-radius:99px}
+.big{font-size:26px;font-weight:500;line-height:1.1}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:10px}.checks label{display:flex;gap:6px;align-items:center}.checks input{width:auto;accent-color:var(--br)}
+.tl{font-size:14px;border-left:2px solid var(--line);padding-left:12px;display:grid;gap:8px}
+</style>
+<div class="dr" id="dr"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-name" id="panel"></div></div>
+<div class="dr" id="cf"><div class="card" style="position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(92%,380px)"><p id="cf-t" style="margin-top:0"></p><div class="acts"><button class="b" id="cf-y">Remove</button><button class="q" id="cf-n">Cancel</button></div></div></div>
+
+<script>
+function buildSample(base){
+const B=base.getTime(),t=(d,h=0)=>new Date(B-d*864e5+h*36e5).toISOString();
+const ymd=d=>{const x=new Date(B+d*864e5);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const P=(name,title,email,role,verified)=>({name,title,email,role,verified:!!verified});
+const T=(at,kind,note,by)=>({at,kind,note,by});
+const I=(name,status)=>({name,status});
+const A=(name,owner,status)=>({name,owner,status});
+const D=[
+{id:'s01',code:'ETH-0101',company:'Kaveri Mart',domain:'kaverimart.example',industry:'Retail',hq:'Bengaluru',employees:9400,channel:'Email',
+receivedAt:t(5,-2),subject:'700 stores: repair requests, store manager hiring, call QA',
+from:P('Ananya Rao','VP Retail Operations','ananya.rao@kaverimart.example','Champion',1),
+stakeholders:[P('Ananya Rao','VP Retail Operations','ananya.rao@kaverimart.example','Champion',1),P('Vikram Hegde','Chief Information Officer','vikram.hegde@kaverimart.example','Economic buyer',1),P('Neha Kulkarni','Head of Information Security','neha.k@kaverimart.example','IT / security',0)],
+body:'Hi team,\n\nWe run 700 grocery and general stores across Karnataka, Tamil Nadu and Telangana. We read how Blinkit runs store manager hiring and store repair requests on Ether, and we have the same problems at our scale.\n\nThree priorities: store repair requests (cold rooms, billing counters, DG sets), hiring store managers and assistant store managers, and reviewing customer support calls, of which we sample under 3% today.\n\nEverything needs to run in our AWS Mumbai account. Vikram (CIO) and Neha (InfoSec) are copied. We are finalising FY27 budgets in January, so a walkthrough in the next two weeks would help.\n\nRegards,\nAnanya Rao\nVP Retail Operations, Kaveri Mart',
+useCases:['Store repair requests','Store manager hiring','Support call quality review'],cases:['repairs','hiring','calls'],deployment:'Own VPC',systems:['AWS','SAP S/4HANA','Freshdesk','Darwinbox'],
+signals:{timeline:true,replacing:false,security:true},seniority:'vp',engagement:{replied:true,meeting:true,more:true},
+stage:'Discovery booked',ae:'Riya',fde:'Ishita',nextStep:'Discovery call with Ops and IT',nextDate:ymd(2),cadenceDays:3,
+firstReplyAt:t(5,-1.2),lastTouchAt:t(1),touches:[T(t(5,-1.2),'Email','Replied, shared the Blinkit Talentflow story','Riya'),T(t(1),'Call','Booked discovery with CIO','Riya')],notes:''},
+
+{id:'s02',code:'ETH-0094',company:'Navyug Small Finance Bank',domain:'navyugsfb.example',industry:'BFSI · Banking',hq:'Chennai',employees:12000,channel:'Form',
+receivedAt:t(9),subject:'Month-end close, treasury and invoice checks, on-prem only',
+from:P('Rohit Menon','Chief Financial Officer','rohit.menon@navyugsfb.example','Economic buyer',1),
+stakeholders:[P('Rohit Menon','Chief Financial Officer','rohit.menon@navyugsfb.example','Economic buyer',1),P('Priya Iyer','Chief Information Security Officer','priya.iyer@navyugsfb.example','IT / security',1),P('Sameer Gupta','Head of Procurement','sameer.g@navyugsfb.example','Procurement',0),P('Lakshmi Narayanan','Chief Compliance Officer','lakshmi.n@navyugsfb.example','Unknown',0)],
+body:'Hello,\n\nI read that Eternal\'s finance team replaced its month-end close software with an app built on Ether, and that your treasury team built its own treasury app. We want both. Our close tool contract ends in March.\n\nWe would also like automated vendor invoice checks against SAP. Under RBI\'s IT outsourcing directions everything must stay on our premises in India, and our Compliance and InfoSec teams will need full visibility.\n\nRohit Menon\nCFO, Navyug Small Finance Bank',
+useCases:['Month-end close','Treasury reporting','Vendor invoice checking'],cases:['close','treasury'],deployment:'On-prem',systems:['SAP','Finacle','Oracle DB'],
+signals:{timeline:true,replacing:true,security:true},seniority:'cxo',engagement:{replied:true,meeting:true,more:true},
+stage:'Use-case workshop',ae:'Arjun',fde:'Karan',nextStep:'Close workshop with finance controllers',nextDate:ymd(3),cadenceDays:4,closeDate:ymd(45),
+firstReplyAt:t(9,1.5),lastTouchAt:t(2),touches:[T(t(9,1.5),'Email','Replied with the Eternal finance close case','Arjun'),T(t(5),'Meeting','Discovery with CFO, CISO and Compliance','Arjun'),T(t(2),'Email','Sent workshop agenda and data flow draft','Karan')],notes:'RBI outsourcing: needs board-approved outsourcing policy coverage and right-to-audit clause.',
+dep:{stage:'Scoping',effortDays:null,loggedHours:12,goLive:ymd(70),integrations:[I('SAP','Planned'),I('Finacle','Planned'),I('Oracle DB','Planned'),I('Active Directory SSO','Planned')],
+ approvals:[A('Client InfoSec questionnaire','Client','Pending'),A('Data processing agreement','Both','Pending'),A('Ether legal counsel review','Ether','Pending'),A('Client IT outsourcing committee','Client','Pending'),A('Client DPO sign-off','Client','Pending'),A('Change advisory board','Client','Pending'),A('Business UAT sign-off','Client','Pending')],risks:'Air-gapped install; model must run on bank-hosted endpoint.'}},
+
+{id:'s03',code:'ETH-0088',company:'Sampark Telecom',domain:'samparktel.example',industry:'Telecom',hq:'Gurugram',employees:18000,channel:'Email',
+receivedAt:t(10),subject:'Call QA on every call, ticket triage, technician scheduling',
+from:P('Kabir Sethi','Chief Technology Officer','kabir.sethi@samparktel.example','Champion',1),
+stakeholders:[P('Kabir Sethi','Chief Technology Officer','kabir.sethi@samparktel.example','Champion',1),P('Ritu Bansal','Procurement Lead','ritu.bansal@samparktel.example','Procurement',1),P('Manish Arora','Head of Customer Care','manish.arora@samparktel.example','User',1)],
+body:'Hi,\n\nWe have 4,000 contact centre agents in Gurugram and Indore and 2,500 field technicians across North India. Today we review about 2% of calls. We want every call scored, tickets triaged automatically, technicians scheduled and churn risk flagged.\n\nYour figure of ₹0.20 per call reviewed versus ₹60 manually is what caught our attention. Happy to use your Mumbai cloud. Ritu from procurement is copied.\n\nKabir',
+useCases:['Call quality scoring','Ticket triage','Field technician scheduling','Churn alerts'],cases:['calls','oncall'],deployment:'Ether cloud',systems:['Salesforce Service Cloud','Genesys','ServiceNow','Slack'],
+signals:{timeline:true,replacing:false,security:false},seniority:'cxo',engagement:{replied:true,meeting:true,more:true},
+stage:'Proposal',ae:'Riya',fde:'Aditya',nextStep:'Proposal review with CTO and procurement',nextDate:ymd(1),cadenceDays:3,closeDate:ymd(11),
+firstReplyAt:t(10,3),lastTouchAt:t(3),touches:[T(t(10,3),'Email','Replied with the call review proof point','Riya'),T(t(7),'Meeting','Use-case workshop with care and field ops','Aditya'),T(t(3),'Email','Sent proposal','Riya')],notes:'',
+dep:{stage:'Scoping',effortDays:null,loggedHours:40,goLive:ymd(55),integrations:[I('Genesys call recordings','In progress'),I('Salesforce Service Cloud','Planned'),I('ServiceNow','Planned'),I('Slack','Done')],
+ approvals:[A('Client InfoSec questionnaire','Client','Approved'),A('Data processing agreement','Both','Pending'),A('Ether legal counsel review','Ether','Pending'),A('Call recording consent check','Client','Pending'),A('Change advisory board','Client','Pending'),A('Business UAT sign-off','Client','Pending')],risks:'Hindi and Hinglish call audio; accuracy target to be agreed.'}},
+
+{id:'s04',code:'ETH-0081',company:'Arogya Hospitals',domain:'arogyahealth.example',industry:'Healthcare',hq:'Chennai',employees:6500,channel:'Email',
+receivedAt:t(12),subject:'Escalations and nurse rostering across 14 hospitals',
+from:P('Dr. Meera Pillai','Chief Operating Officer','meera.pillai@arogyahealth.example','Champion',1),
+stakeholders:[P('Dr. Meera Pillai','Chief Operating Officer','meera.pillai@arogyahealth.example','Champion',1),P('Arvind Rao','IT Director','arvind.rao@arogyahealth.example','IT / security',0),P('Dr. S. Krishnan','Medical Director','s.krishnan@arogyahealth.example','User',0)],
+body:'Dear Ether team,\n\nWe would like an escalation tracker for patient and family complaints and a nurse rostering app across 14 hospitals in Tamil Nadu and Kerala. Patient data cannot leave our Azure tenant in Central India.\n\nRegards,\nDr. Meera Pillai, COO',
+useCases:['Patient escalation tracker','Nurse rostering'],cases:['partner','portfolio'],deployment:'Own VPC',systems:['Azure','Microsoft 365','Hospital information system'],
+signals:{timeline:false,replacing:false,security:true},seniority:'cxo',engagement:{replied:true,meeting:true,more:true},
+stage:'Guided trial',ae:'Meera',fde:'Sana',nextStep:'Trial check-in with nursing leads',nextDate:ymd(-2),cadenceDays:3,closeDate:ymd(35),
+firstReplyAt:t(12,5),lastTouchAt:t(8),touches:[T(t(12,5),'Email','Replied','Meera'),T(t(8),'Meeting','Trial kickoff at two hospitals','Sana')],notes:'',
+dep:{stage:'UAT',effortDays:null,loggedHours:96,goLive:ymd(10),integrations:[I('Azure AD SSO','Done'),I('Microsoft 365','Done'),I('Hospital information system','In progress')],
+ approvals:[A('Client InfoSec questionnaire','Client','Approved'),A('Data processing agreement','Both','Approved'),A('Ether legal counsel review','Ether','Approved'),A('Client DPO sign-off on patient data','Client','Pending'),A('Medical director sign-off','Client','Pending'),A('Change advisory board','Client','Pending')],risks:'Health data is personal data under DPDP; keep identifiers masked in prompts.'}},
+
+{id:'s05',code:'ETH-0084',company:'Deccan Auto Components',domain:'deccanauto.example',industry:'Manufacturing',hq:'Pune',employees:4800,channel:'Form',
+receivedAt:t(11),subject:'Snag tracking and maintenance requests across 9 plants, on-prem',
+from:P('Sunil Deshpande','VP Plant Operations','sunil.d@deccanauto.example','Champion',1),
+stakeholders:[P('Sunil Deshpande','VP Plant Operations','sunil.d@deccanauto.example','Champion',1),P('Kavita Joshi','Head of IT','kavita.joshi@deccanauto.example','IT / security',1),P('Rahul Kale','Plant Head, Chakan','rahul.kale@deccanauto.example','User',0)],
+body:'We supply two-wheeler and passenger vehicle OEMs from 9 plants in Pune, Chennai and Pantnagar. We want a site snag tracker and a maintenance request app that prioritises breakdowns the way Blinkit prioritises store repairs. Must be on-prem with SAP PM. Kavita (IT) has a security questionnaire ready. Target go-live before the April shutdown.\n\nSunil',
+useCases:['Plant snag tracker','Maintenance requests'],cases:['repairs'],deployment:'On-prem',systems:['SAP PM','Microsoft Teams'],
+signals:{timeline:true,replacing:false,security:true},seniority:'vp',engagement:{replied:true,meeting:true,more:true},
+stage:'Security & procurement',ae:'Arjun',fde:'Vivek',nextStep:'Return security questionnaire',nextDate:ymd(4),cadenceDays:5,closeDate:ymd(17),
+firstReplyAt:t(11,2.5),lastTouchAt:t(1),touches:[T(t(11,2.5),'Email','Replied','Arjun'),T(t(6),'Meeting','Plant walk-through at Chakan','Vivek'),T(t(1),'Email','Questionnaire in progress','Vivek')],notes:'',
+dep:{stage:'Security review',effortDays:null,loggedHours:30,goLive:ymd(55),integrations:[I('SAP PM','Planned'),I('Microsoft Teams','Planned'),I('Plant LDAP','Planned')],
+ approvals:[A('Client InfoSec questionnaire','Client','Pending'),A('Data processing agreement','Both','Approved'),A('Ether legal counsel review','Ether','Not needed'),A('Change advisory board','Client','Pending'),A('Business UAT sign-off','Client','Pending')],risks:'Shop-floor tablets have limited network; needs offline mode.'}},
+
+{id:'s06',code:'ETH-0103',company:'RapidRoute Logistics',domain:'rapidroute.example',industry:'Logistics',hq:'Delhi NCR',employees:3400,channel:'Email',
+receivedAt:t(4),subject:'Rider requests and delivery delay alerts',
+from:P('Farah Khan','Director, Network Operations','farah.khan@rapidroute.example','Champion',0),
+stakeholders:[P('Farah Khan','Director, Network Operations','farah.khan@rapidroute.example','Champion',0)],
+body:'Hi, we run last-mile delivery for D2C brands across 40 cities with 9,000 riders. Rider requests like vehicle changes take us 2 days. We saw that Zomato cut delivery partner vehicle-change resolution from 7 to 8 hours down to 2 to 3. We would also like delivery delay alerts. We use Salesforce and Slack. Thanks, Farah',
+useCases:['Rider vehicle-change requests','Delivery delay alerts'],cases:['partner'],deployment:'Ether cloud',systems:['Salesforce','Slack'],
+signals:{timeline:false,replacing:false,security:false},seniority:'director',engagement:{replied:true,meeting:false,more:false},
+stage:'Qualified',ae:'Meera',fde:'',nextStep:'Book discovery call',nextDate:ymd(-1),cadenceDays:3,
+firstReplyAt:t(4,6),lastTouchAt:t(3),touches:[T(t(4,6),'Email','Replied with two slots','Meera')],notes:''},
+
+{id:'s07',code:'ETH-0112',company:'Shramik Staffing Services',domain:'shramikstaffing.example',industry:'Staffing',hq:'Hyderabad',employees:2100,channel:'Email',
+receivedAt:t(0,-3),subject:'Screening for 40,000 frontline hires a year',
+from:P('Ishaan Verma','Head of Talent Acquisition','ishaan.verma@shramikstaffing.example','Champion',0),
+stakeholders:[P('Ishaan Verma','Head of Talent Acquisition','ishaan.verma@shramikstaffing.example','Champion',0)],
+body:'Hello,\n\nWe place about 40,000 frontline workers a year for e-commerce warehouses and quick commerce dark stores. Screening, Hindi and Telugu phone screens and interview scheduling take most of our recruiters\' time. Blinkit\'s Talentflow is exactly the kind of thing we need. We work in Gmail and Google Sheets. Could we see a demo this month?\n\nIshaan',
+useCases:['Candidate screening','Interview scheduling'],cases:['hiring'],deployment:'Not stated',systems:['Gmail','Google Sheets','WhatsApp Business'],
+signals:{timeline:true,replacing:false,security:false},seniority:'director',engagement:{replied:false,meeting:false,more:false},
+stage:'New inbound',ae:'Riya',fde:'',nextStep:'First reply',nextDate:ymd(0),cadenceDays:3,firstReplyAt:'',lastTouchAt:'',touches:[],notes:''},
+
+{id:'s08',code:'ETH-0110',company:'Annapurna Foods',domain:'annapurnafoods.example',industry:'FMCG',hq:'Kolkata',employees:1600,channel:'Form',
+receivedAt:t(1),subject:'Daily distributor pricing and a sales leaderboard',
+from:P('Pooja Sinha','Manager, Sales Operations','pooja.sinha@annapurnafoods.example','Champion',0),
+stakeholders:[P('Pooja Sinha','Manager, Sales Operations','pooja.sinha@annapurnafoods.example','Champion',0)],
+body:'We set distributor prices for 6 states every morning in Excel, which takes half a day. We also want a daily leaderboard for 300 field reps from our DMS data. Could Ether do this like the Hyperpure pricing engine?',
+useCases:['Distributor pricing','Sales leaderboard'],cases:['pricing'],deployment:'Not stated',systems:['Excel','Distributor management system'],
+signals:{timeline:false,replacing:false,security:false},seniority:'manager',engagement:{replied:false,meeting:false,more:false},
+stage:'New inbound',ae:'Arjun',fde:'',nextStep:'First reply',nextDate:ymd(0),cadenceDays:3,firstReplyAt:'',lastTouchAt:'',touches:[],notes:''},
+
+{id:'s09',code:'ETH-0108',company:'Rajputana Heritage Hotels',domain:'rajputanahotels.example',industry:'Hospitality',hq:'Jaipur',employees:900,channel:'Email',
+receivedAt:t(2),subject:'Room and package inventory for wedding season',
+from:P('Rahul Mathur','General Manager','rahul.m@rajputanahotels.example','Champion',0),
+stakeholders:[P('Rahul Mathur','General Manager','rahul.m@rajputanahotels.example','Champion',0)],
+body:'Hi, we have 12 heritage hotels and lose bookings when wedding packages sell out on one channel but not the others. What would something like District\'s inventory agent cost? Rahul',
+useCases:['Package inventory alerts'],cases:['inventory'],deployment:'Not stated',systems:[],
+signals:{timeline:false,replacing:false,security:false},seniority:'manager',engagement:{replied:false,meeting:false,more:false},
+stage:'New inbound',ae:'',fde:'',nextStep:'Nurture reply',nextDate:ymd(1),cadenceDays:7,firstReplyAt:'',lastTouchAt:'',touches:[],notes:''},
+
+{id:'s10',code:'ETH-0097',company:'Kalakriti Design Studio',domain:'kalakriti.example',industry:'Design agency',hq:'Bengaluru',employees:45,channel:'Form',
+receivedAt:t(7),subject:'Project tracker for our studio',
+from:P('Aditi Jain','Founder','aditi@kalakriti.example','Champion',0),
+stakeholders:[P('Aditi Jain','Founder','aditi@kalakriti.example','Champion',0)],
+body:'Loved the launch post! Could a 45-person studio use Ether for project tracking?',
+useCases:['Project tracker'],cases:[],deployment:'Not stated',systems:['Notion'],
+signals:{timeline:false,replacing:false,security:false},seniority:'cxo',engagement:{replied:true,meeting:false,more:false},
+stage:'Nurture',ae:'Meera',fde:'',nextStep:'Add to launch newsletter',nextDate:ymd(30),cadenceDays:30,
+firstReplyAt:t(7,20),lastTouchAt:t(7,20),touches:[T(t(7,20),'Email','Nurture reply sent','Meera')],notes:'Below 1,000 employees.'},
+
+{id:'s11',code:'ETH-0113',company:'Suraksha General Insurance',domain:'surakshagic.example',industry:'BFSI · Insurance',hq:'Mumbai',employees:7400,channel:'Email',
+receivedAt:t(0,-1.5),subject:'Claims triage, fraud flags and claims call QA, in our own Azure',
+from:P('Nikhil Arora','SVP Claims','nikhil.arora@surakshagic.example','Champion',0),
+stakeholders:[P('Nikhil Arora','SVP Claims','nikhil.arora@surakshagic.example','Champion',0),P('Deepa Nair','Chief Information Officer','deepa.nair@surakshagic.example','Economic buyer',0),P('Farhan Siddiqui','Chief Information Security Officer','farhan.s@surakshagic.example','IT / security',0)],
+body:'Hi,\n\nWe settle about 30,000 motor and health claims a month. We want agents to triage claims, flag likely fraud and score every call in our claims contact centre. We are replacing a rules engine whose licence renews in February, so we need to move fast. Deployment must be in our own Azure tenant in India to meet IRDAI\'s cyber security guidelines.\n\nDeepa (CIO) and Farhan (CISO) are copied.\n\nNikhil Arora\nSVP Claims',
+useCases:['Claims triage','Fraud flags','Claims call quality scoring'],cases:['calls','oncall'],deployment:'Own VPC',systems:['Guidewire ClaimCenter','Salesforce','Azure'],
+signals:{timeline:true,replacing:true,security:true},seniority:'vp',engagement:{replied:false,meeting:false,more:true},
+stage:'New inbound',ae:'Arjun',fde:'Karan',nextStep:'First reply within 2 hours',nextDate:ymd(0),cadenceDays:2,firstReplyAt:'',lastTouchAt:'',touches:[],notes:''},
+
+{id:'s12',code:'ETH-0079',company:'Gyanpath Edtech',domain:'gyanpath.example',industry:'Education',hq:'Noida',employees:1300,channel:'Email',
+receivedAt:t(13),subject:'Counsellor call QA',
+from:P('Sneha Kapoor','Director, Student Success','sneha.k@gyanpath.example','Champion',1),
+stakeholders:[P('Sneha Kapoor','Director, Student Success','sneha.k@gyanpath.example','Champion',1)],
+body:'We want to review admission counsellor calls for mis-selling and quality. Can we talk?',
+useCases:['Counsellor call QA'],cases:['calls'],deployment:'Ether cloud',systems:['LeadSquared'],
+signals:{timeline:false,replacing:false,security:false},seniority:'director',engagement:{replied:true,meeting:true,more:false},
+stage:'Lost',ae:'Meera',fde:'',nextStep:'',nextDate:'',cadenceDays:0,lostAt:t(6),
+firstReplyAt:t(13,4),lastTouchAt:t(6),touches:[T(t(13,4),'Email','Replied','Meera'),T(t(6),'Email','Chose to build in-house','Meera')],notes:'Lost: building in-house.'},
+
+{id:'s13',code:'ETH-0072',company:'Jeevan Pharma',domain:'jeevanpharma.example',industry:'Pharma',hq:'Ahmedabad',employees:5600,channel:'Email',
+receivedAt:t(24),subject:'Medical rep call reviews and discount approvals',
+from:P('Anil Shah','VP Commercial Excellence','anil.shah@jeevanpharma.example','Champion',1),
+stakeholders:[P('Anil Shah','VP Commercial Excellence','anil.shah@jeevanpharma.example','Champion',1),P('Ruchi Desai','Chief Information Officer','ruchi.desai@jeevanpharma.example','Economic buyer',1),P('Hemant Trivedi','Head of Legal and Compliance','hemant.t@jeevanpharma.example','Unknown',1)],
+body:'We want to review medical representative calls for compliance and speed up trade discount approvals across 3,000 reps.',
+useCases:['Rep call compliance review','Discount approvals'],cases:['calls','portfolio'],deployment:'Ether cloud',systems:['Salesforce','SAP'],
+signals:{timeline:true,replacing:false,security:true},seniority:'vp',engagement:{replied:true,meeting:true,more:true},
+stage:'Won',ae:'Riya',fde:'Sana',nextStep:'',nextDate:'',cadenceDays:0,wonAt:t(2),closeDate:ymd(-2),
+firstReplyAt:t(24,1),lastTouchAt:t(2),touches:[T(t(24,1),'Email','Replied','Riya'),T(t(15),'Meeting','Guided trial kickoff','Sana'),T(t(2),'Email','Order form signed','Riya')],notes:'',
+dep:{stage:'Build',effortDays:null,loggedHours:64,goLive:ymd(21),integrations:[I('Salesforce','Done'),I('SAP','In progress'),I('Okta SSO','Done')],
+ approvals:[A('Client InfoSec questionnaire','Client','Approved'),A('Data processing agreement','Both','Approved'),A('Ether legal counsel review','Ether','Approved'),A('Client legal: UCPMP review of call criteria','Client','Pending'),A('Change advisory board','Client','Pending'),A('Business UAT sign-off','Client','Pending')],risks:'Doctor names in call notes are personal data.'}},
+
+{id:'s14',code:'ETH-0090',company:'SevaConnect CX Solutions',domain:'sevaconnect.example',industry:'Customer experience · BPM',hq:'Noida',employees:22000,channel:'Email',
+receivedAt:t(15),subject:'100% call QA and account health for 60 enterprise clients',
+from:P('Gaurav Malhotra','Chief Operating Officer','gaurav.m@sevaconnect.example','Champion',1),
+stakeholders:[P('Gaurav Malhotra','Chief Operating Officer','gaurav.m@sevaconnect.example','Champion',1),P('Swati Ghosh','Head of Quality','swati.ghosh@sevaconnect.example','User',1),P('Imran Sheikh','VP Client Success','imran.sheikh@sevaconnect.example','User',0),P('Pallavi Rao','Chief Information Security Officer','pallavi.rao@sevaconnect.example','IT / security',1)],
+body:'Hi Ether team,\n\nWe run customer support for 60 enterprise clients from Noida, Pune and Kolkata with 18,000 agents. QA samples 3% of calls. We want every call scored, coaching notes for team leads, and an account health app for our client success managers, like the portfolio app your intern built that 1,239 account managers use.\n\nOur clients include banks and insurers, so their audit rights flow down to us.\n\nGaurav',
+useCases:['Call quality scoring','Agent coaching notes','Client account health'],cases:['calls','portfolio'],deployment:'Own VPC',systems:['NICE CXone','Zendesk','Power BI','AWS'],
+signals:{timeline:true,replacing:true,security:true},seniority:'cxo',engagement:{replied:true,meeting:true,more:true},
+stage:'Guided trial',ae:'Riya',fde:'Aditya',nextStep:'Trial readout with COO',nextDate:ymd(5),cadenceDays:3,closeDate:ymd(28),
+firstReplyAt:t(15,0.8),lastTouchAt:t(1),touches:[T(t(15,0.8),'Email','Replied','Riya'),T(t(9),'Meeting','Trial kickoff, 2 client programmes','Aditya'),T(t(1),'Call','Accuracy review with Head of Quality','Aditya')],notes:'Client contracts carry RBI and IRDAI flow-down clauses.',
+dep:{stage:'Build',effortDays:null,loggedHours:110,goLive:ymd(24),integrations:[I('NICE CXone recordings','Done'),I('Zendesk','In progress'),I('Power BI','Planned'),I('AWS Mumbai VPC','Done')],
+ approvals:[A('Client InfoSec questionnaire','Client','Approved'),A('Data processing agreement','Both','Approved'),A('Ether legal counsel review','Ether','Pending'),A('End-client consent for call analysis','Client','Pending'),A('Change advisory board','Client','Pending'),A('Business UAT sign-off','Client','Pending')],risks:'Each end client may need its own approval; start with two non-BFSI programmes.'}},
+
+{id:'s15',code:'ETH-0099',company:'Pratham Securities',domain:'prathamsec.example',industry:'BFSI · Broking',hq:'Mumbai',employees:3200,channel:'Form',
+receivedAt:t(8),subject:'KYC exceptions and client query triage',
+from:P('Varun Kapoor','Chief Operating Officer','varun.kapoor@prathamsec.example','Champion',1),
+stakeholders:[P('Varun Kapoor','Chief Operating Officer','varun.kapoor@prathamsec.example','Champion',1),P('Anjali Mehta','Chief Information Security Officer','anjali.mehta@prathamsec.example','IT / security',1),P('Siddharth Jain','Compliance Officer','siddharth.j@prathamsec.example','Unknown',0)],
+body:'We get 15,000 client queries a day and a backlog of KYC exceptions. We would like a triage agent like your on-call agent that investigates each case before a human sees it. As a SEBI-registered intermediary we need to meet the cyber security and resilience framework.',
+useCases:['KYC exception handling','Client query triage'],cases:['oncall'],deployment:'Own VPC',systems:['Back-office system','Freshdesk','AWS'],
+signals:{timeline:false,replacing:false,security:true},seniority:'cxo',engagement:{replied:true,meeting:true,more:false},
+stage:'Proposal',ae:'Arjun',fde:'Karan',nextStep:'Send revised proposal with security annex',nextDate:ymd(2),cadenceDays:3,closeDate:ymd(25),
+firstReplyAt:t(8,1.2),lastTouchAt:t(3),touches:[T(t(8,1.2),'Email','Replied','Arjun'),T(t(5),'Meeting','Discovery with COO and CISO','Karan'),T(t(3),'Email','Proposal sent','Arjun')],notes:'',
+dep:{stage:'Scoping',effortDays:null,loggedHours:8,goLive:ymd(60),integrations:[I('Back-office system','Planned'),I('Freshdesk','Planned'),I('AWS Mumbai VPC','Planned')],
+ approvals:[A('Client InfoSec questionnaire','Client','Pending'),A('Data processing agreement','Both','Pending'),A('Ether legal counsel review','Ether','Pending'),A('Client compliance officer sign-off','Client','Pending'),A('Change advisory board','Client','Pending'),A('Business UAT sign-off','Client','Pending')],risks:''}}
+];
+return D;}
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const STAGES=['New inbound','Qualified','Discovery booked','Use-case workshop','Guided trial','Proposal','Security & procurement','Won','Lost','Nurture'];
+const BOARD=STAGES.slice(0,8);
+const CLOSED=['Won','Lost','Nurture'];
+const PROB_DEF={'New inbound':5,'Qualified':10,'Discovery booked':20,'Use-case workshop':35,'Guided trial':50,'Proposal':65,'Security & procurement':80,'Won':100,'Lost':0,'Nurture':0};
+const ROLES=['Champion','Economic buyer','IT / security','Procurement','User','Unknown'];
+const SEN={cxo:'CXO or founder',vp:'VP',director:'Director or head',manager:'Manager',ic:'Individual contributor'};
+const DEPS=['Not stated','Ether cloud','Own VPC','On-prem'];
+const OPS=/retail|logist|bank|bfsi|financ|insur|staff|health|hospital|telecom|manufact|fmcg|food|hospitality|pharma|e-?commerce|supply/i;
+const DEF={builderShare:5,builderPrice:1500,userShare:40,userPrice:250,vpcFee:1500000,onpremFee:4000000,modelPerHead:0,aes:'Riya, Arjun, Meera',fdes:'Karan, Sana, Aditya, Ishita, Vivek',prob:PROB_DEF};
+const FDE_TEAM=[{n:'Karan',full:'Karan Mehta',focus:'BFSI, on-prem and core banking'},{n:'Sana',full:'Sana Qureshi',focus:'Healthcare, pharma and data privacy'},{n:'Aditya',full:'Aditya Rao',focus:'Telecom and contact-centre AI'},{n:'Ishita',full:'Ishita Banerjee',focus:'Retail, quick commerce and supply chain'},{n:'Vivek',full:'Vivek Nair',focus:'Manufacturing and SAP integrations'}];
+const CAP=22;
+const DSTAGES=['Scoping','Security review','Build','UAT','Sign-offs','Live','Hypercare'];
+const CASES={calls:['Support call review','Eternal support','An agent reviews delivery partner support calls at about 95% accuracy, for about ₹0.20 a call instead of ₹60, and can score every call.'],
+hiring:['Talentflow hiring app','Blinkit people team','Built by one manager; now handles 80% of Blinkit store manager hiring.'],
+close:['Month-end close app','Eternal finance','A deputy manager rebuilt the close on Ether; retiring the old software saves about ₹1.8 Cr a year.'],
+treasury:['Treasury app','Eternal treasury','Two people built a treasury app over Diwali for about ₹17,000 Cr of assets; in final testing.'],
+oncall:['On-call triage agent','Eternal engineering','A Slack agent triages tickets and runs data investigations: 10,000+ tasks, about 2,500 engineer hours saved.'],
+partner:['Delivery partner requests agent','Zomato central logistics','Vehicle-change requests resolved in 2 to 3 hours instead of 7 to 8; satisfaction up from 65% to 70–75%.'],
+pricing:['Poultry pricing engine','Hyperpure category team','Daily prices for 11 cities set in under 25 minutes instead of five and a half hours.'],
+inventory:['Offer inventory agent','District, UAE dining','Manages restaurant offer inventory; booking losses down nearly 37%, about ₹41.5 L a month.'],
+portfolio:['Portfolio management app','Built by an intern','Used daily by 1,239 account managers.'],
+repairs:['Store repair prioritisation','Blinkit stores','Teams prioritise and handle store repair requests such as cold room fixes on Ether.']};
+const REG=/bfsi|bank|insur|broking|financ|health|hospital|pharma|telecom/i;
+const AVC=['#5474a9','#2f7d9b','#3a5a8c','#108145','#6b5ca5','#b07d1a','#cc3544'];
+const PROOF=`Ether facts you may cite (from Ether's launch blog, Dec 2026):
+- Ran for nine months inside Eternal (Zomato, Blinkit, District, Hyperpure): 3,363 builders, 5,000+ apps, workflows and agents, used by 15,000+ colleagues.
+- Support call review agent: about 95% accuracy, about Rs 0.20 per review versus Rs 60 manually.
+- Blinkit's Talentflow hiring app handles 80% of store manager hiring.
+- Finance team replaced month-end close software with an app on Ether, saving about $200K a year.
+- On-call triage Slack agent: 10,000+ tasks, about 2,500 engineer hours saved.
+- Delivery partner vehicle-change requests: resolution down from 7-8 hours to 2-3 hours.
+- Hyperpure poultry pricing for 11 cities: from 5.5 hours to under 25 minutes.
+- District restaurant offer inventory agent: booking losses down nearly 37%.
+- Deployment: Ether cloud (Mumbai region), customer VPC, or fully on-premise. Models: OpenAI, Anthropic, Google Gemini or customer's own endpoint.
+- 1,100+ connectors plus custom connectors. Identity provider sign-in, roles, scoped permissions, full audit trail, spend limits, guardrails such as masking personal data.
+- Contact page offers: a live walkthrough on the customer's use case, a connector review, and a guided trial under their own permissions.`;
+
+let db=null,sample=null,mcp=null,S={...DEF},deals=new Map(),tasks=new Map(),openId=null,loaded=false,layout='board';
+const sorts={pl:['score',-1],co:['value',-1],ct:['company',1]};
+const wq={};
+
+/* helpers */
+const now=()=>Date.now();
+const hrs=(a,b)=>(new Date(b)-new Date(a))/36e5;
+const days=iso=>iso?Math.floor((now()-new Date(iso))/864e5):null;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const fdate=iso=>iso?new Date(iso.length===10?iso+'T00:00':iso).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+const inr=v=>{v=Math.round(v||0);return v>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(1)+' L':'₹'+v.toLocaleString('en-IN')};
+const num=v=>(+v||0).toLocaleString('en-IN');
+const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const band=e=>!e?'Unknown':e>5000?'5,000+':e>1000?'1,001–5,000':e>200?'201–1,000':e>50?'51–200':'1–50';
+const isOpen=d=>!CLOSED.includes(d.stage);
+const uid=p=>(p||'d')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const av=n=>{if(!n)return '<span class="av" style="background:var(--line);color:var(--mute)">–</span>';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;return `<span class="av" style="background:${AVC[Math.abs(h)%AVC.length]}" title="${esc(n)}">${esc(n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span>`};
+const prob=st=>+((S.prob||PROB_DEF)[st]??PROB_DEF[st]??0);
+
+function score(d){
+  const E=+d.employees||0;
+  const size=E>=5000?25:E>1000?18:E>200?8:0;
+  const it=(d.stakeholders||[]).some(s=>/\bIT\b|security|CIO|CISO|CTO|infosec/i.test((s.title||'')+' '+(s.role||'')))?4:0;
+  const sen=Math.min(20,({cxo:20,vp:16,director:12,manager:6,ic:2}[d.seniority]||0)+it);
+  const uc=Math.min(15,5*(d.useCases||[]).length);
+  const sg=d.signals||{},sig=5*['timeline','replacing','security'].filter(k=>sg[k]).length;
+  const fit=(OPS.test(d.industry||'')?10:0)+((d.systems||[]).length?5:0);
+  const en=d.engagement||{},eng=(en.replied?4:0)+(en.meeting?4:0)+(en.more?2:0);
+  const parts=[['Company size',size,25],['Stakeholder seniority',sen,20],['Use-case breadth',uc,15],['Intent signals',sig,15],['Fit',fit,15],['Engagement',eng,10]];
+  const total=parts.reduce((a,p)=>a+p[1],0);
+  let tier=E&&E<1000?3:(total>=75||E>=5000)?1:total>=50?2:3;
+  if(d.tierOverride)tier=+d.tierOverride;
+  return {parts,total,tier};
+}
+function size(d){
+  const E=+d.employees||0,n=(d.useCases||[]).length;
+  const dep=d.deployment==='Own VPC'?+S.vpcFee:d.deployment==='On-prem'?+S.onpremFee:0;
+  const val=x=>x*S.builderShare/100*S.builderPrice*12+x*S.userShare/100*S.userPrice*12+x*S.modelPerHead*12;
+  const landE=Math.round(E*Math.min(.4,.1*Math.max(1,n)));
+  return {land:E?val(landE)+dep:0,expand:E?val(E)+dep:0,landE};
+}
+const amt=d=>+d.amount>0?+d.amount:size(d).land;
+const closeOf=d=>d.closeDate||ymd(new Date(new Date(d.receivedAt||now()).getTime()+60*864e5));
+const isForm=d=>/form/i.test(d.channel||'');
+const SRCN=d=>isForm(d)?'Website form':'Email';
+const srcChip=d=>isForm(d)?'<span class="src wf" title="Talk to our team form on ether.dev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="9" height="9" rx="2"/><path d="M4 5h4M4 7.5h2.5"/></svg>Website form</span>':'<span class="src em">Email</span>';
+const BAND_EMP={'1–50 employees':25,'51–200 employees':120,'201–1,000 employees':600,'1,001–5,000 employees':3000,'5,000+ employees':5000};
+const tierChip=t=>`<span class="chip t${t}">Tier ${t}</span>`;
+const sla=t=>t===1?2:t===2?8:72;
+function stalled(d){if(!isOpen(d)||d.stage==='New inbound')return false;return days(d.lastTouchAt||d.receivedAt)>=7||(d.nextDate&&d.nextDate<today())}
+const waitingList=()=>[...deals.values()].filter(d=>!d.firstReplyAt&&d.stage!=='Lost');
+
+/* data */
+function save(id,patch){
+  const d=deals.get(id);if(!d)return;
+  if(patch.stage&&patch.stage!==d.stage){patch.stageAt=new Date().toISOString();if(['Lost','Nurture'].includes(patch.stage)&&!CLOSED.includes(d.stage))patch.lostFrom=d.stage}
+  if(patch.stage==='Won'&&d.stage!=='Won')patch.wonAt=new Date().toISOString();
+  if(patch.stage==='Lost'&&d.stage!=='Lost')patch.lostAt=new Date().toISOString();
+  Object.assign(d,patch);d.updatedAt=new Date().toISOString();
+  renderAll();if(openId===id)refreshPanel();
+  if(!db)return;
+  wq[id]=(wq[id]||Promise.resolve()).then(()=>db.doc('deals/'+id).update({...patch,updatedAt:d.updatedAt})).catch(()=>db.doc('deals/'+id).set(deals.get(id))).catch(()=>{});
+}
+async function addDeal(d){deals.set(d.id,d);renderAll();if(db){try{await db.doc('deals/'+d.id).set(d)}catch(e){}}}
+async function removeDeal(id){deals.delete(id);closePanel();renderAll();if(db){try{await db.doc('deals/'+id).delete()}catch(e){}}}
+function saveTask(t){tasks.set(t.id,t);renderAll();if(db)db.doc('tasks/'+t.id).set(t).catch(()=>{})}
+function saveSettings(p){Object.assign(S,p);renderAll();if(openId)refreshPanel();if(db)db.doc('config/assumptions').set({...S}).catch(()=>{})}
+
+/* dashboard */
+const fr=(label,w,w2,right,cls)=>`<div class="fr"><span>${esc(label)}</span><u>${w2!=null?`<s style="width:${w}%;opacity:.25"></s><s style="width:${w2}%"></s>`:`<s style="width:${w}%"></s>`}</u><em>${right}</em></div>`;
+function renderDashboard(){
+  const own=$('#d-own').value;
+  const all=[...deals.values()].filter(d=>!own||d.ae===own||d.fde===own),open=all.filter(isOpen);
+  $('#d-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(!all.length){$('#d-title').textContent=loaded?'No deals yet. Add an inbound email to start.':'Loading…';['#kpis','#funnel','#scale','#fc','#wk','#own','#push','#attn','#feed','#uses','#sizes','#wl'].forEach(s=>$(s).innerHTML='');return}
+  const waiting=all.filter(d=>!d.firstReplyAt&&d.stage!=='Lost'),w1=waiting.filter(d=>score(d).tier===1);
+  const breach=waiting.filter(d=>hrs(d.receivedAt,now())>sla(score(d).tier)),st=all.filter(stalled);
+  const rt=all.filter(d=>d.firstReplyAt).map(d=>hrs(d.receivedAt,d.firstReplyAt)).sort((a,b)=>a-b),med=rt.length?rt[Math.floor((rt.length-1)/2)]:0;
+  const pipe=open.reduce((a,d)=>a+amt(d),0),wtd=open.reduce((a,d)=>a+amt(d)*prob(d.stage)/100,0);
+  const won=all.filter(d=>d.stage==='Won'),lost=all.filter(d=>d.stage==='Lost');
+  const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
+  const wonM=won.filter(d=>new Date(d.wonAt||d.updatedAt||0)>=m0).reduce((a,d)=>a+amt(d),0);
+  const wk=all.filter(d=>days(d.receivedAt)<7).length;
+  $('#d-title').textContent=w1.length?`${w1.length} Tier 1 ${w1.length>1?'deals need':'deal needs'} a first reply now`:breach.length?`${breach.length} inbound ${breach.length>1?'emails are':'email is'} past the reply target`:st.length?`${inr(st.reduce((a,d)=>a+amt(d),0))} of pipeline has stalled`:`${inr(wtd)} weighted pipeline, all inbound answered`;
+  const K=[[inr(pipe),'Open pipeline',`${open.length} open deals`,'acc'],[inr(wtd),'Weighted forecast','value × stage probability'],[inr(wonM),'Won this month',`${won.length} won in total`],[won.length+lost.length?Math.round(won.length/(won.length+lost.length)*100)+'%':'–','Win rate',`${won.length} won, ${lost.length} lost`],[med?med.toFixed(1)+' h':'–','Median first reply','target 2 h for Tier 1'],[waiting.length,'Awaiting reply',`${wk} new this week`,waiting.length?'hot':'']];
+  $('#kpis').innerHTML=K.map(k=>`<div class="card kpi ${k[3]||''}"><span>${esc(k[1])}</span><b>${esc(k[0])}</b><span>${esc(k[2])}</span></div>`).join('');
+  // funnel
+  const fs=BOARD.map(s=>{const ds=all.filter(d=>d.stage===s);const v=ds.reduce((a,d)=>a+amt(d),0);return [s,ds.length,v,v*prob(s)/100]});
+  const fm=Math.max(1,...fs.map(f=>f[2]));
+  $('#funnel').innerHTML=fs.map(f=>fr(f[0],f[2]/fm*100,f[3]/fm*100,`${f[1]} · ${inr(f[2])}`)).join('');
+  // scale
+  const KN=[0,2,8,24,48],X=h=>{h=Math.max(0,Math.min(h,48));let i=0;while(i<3&&h>KN[i+1])i++;return (i+(h-KN[i])/(KN[i+1]-KN[i]))*25},lanes={};
+  let h='<div class="track"></div>'+[0,2,8,24,48].map(x=>`<div class="tick" style="left:${X(x)}%"><span>${x===48?'48 h+':x+' h'}</span></div>`).join('')+`<div class="sla" style="left:${X(2)}%"><span>Tier 1 target</span></div>`;
+  all.filter(d=>d.stage!=='Lost').forEach(d=>{const w=!d.firstReplyAt,hh=w?hrs(d.receivedAt,now()):hrs(d.receivedAt,d.firstReplyAt),t=score(d).tier,k=Math.round(X(hh)/3);lanes[k]=(lanes[k]||0)+1;
+    h+=`<button class="pt ${w?'w ':''}r${t}" style="left:${X(hh)}%;top:${102-18*(lanes[k]-1)}px" data-open="${esc(d.id)}" title="${esc(d.company)}: ${w?'waiting '+hh.toFixed(1)+' h':'replied in '+hh.toFixed(1)+' h'}" aria-label="${esc(d.company)}, ${w?'waiting':'replied in'} ${hh.toFixed(1)} hours"></button>`});
+  $('#scale').innerHTML=h;
+  // forecast by close month
+  const months=[0,1,2,3].map(i=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);return [d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),d.toLocaleDateString('en-IN',{month:'short'})]});
+  const fv=months.map(([k,l],i)=>[l,open.filter(d=>{const c=closeOf(d).slice(0,7);return i===0?c<=k:i===3?c>=k:c===k}).reduce((a,d)=>a+amt(d)*prob(d.stage)/100,0)]);
+  const fvm=Math.max(1,...fv.map(f=>f[1]));
+  $('#fc').innerHTML=fv.map((f,i)=>`<div><b>${inr(f[1])}</b><u class="${i===0?'c':''}" style="height:${Math.max(2,f[1]/fvm*100)}%"></u>${esc(f[0])}${i===3?'+':''}</div>`).join('');
+  // weekly inbound
+  const wv=[5,4,3,2,1,0].map(i=>{const n=all.filter(d=>{const a=days(d.receivedAt);return a>=i*7&&a<i*7+7}).length;return [i===0?'This wk':i+' wk ago',n]});
+  const wvm=Math.max(1,...wv.map(w=>w[1]));
+  $('#wk').innerHTML=wv.map((w,i)=>`<div><b>${w[1]}</b><u class="${i===5?'c':''}" style="height:${Math.max(2,w[1]/wvm*100)}%"></u>${esc(w[0])}</div>`).join('');
+  // source
+  $('#srcs').innerHTML=['Website form','Email'].map(n=>{const ds=all.filter(d=>SRCN(d)===n),rp=ds.filter(d=>d.firstReplyAt),rt=rp.map(d=>hrs(d.receivedAt,d.firstReplyAt)).sort((a,b)=>a-b),md=rt.length?rt[Math.floor((rt.length-1)/2)]:0,t1=ds.filter(d=>score(d).tier===1).length,ov=ds.filter(isOpen).reduce((a,d)=>a+amt(d),0);
+    return `<div class="li"><div>${n==='Website form'?srcChip({channel:'Form'}):srcChip({channel:'Email'})} <b style="font-weight:500">${ds.length}</b> <span class="sm mute">inbounds · ${t1} Tier 1</span><br><span class="sm mute">${ds.length?Math.round(rp.length/ds.length*100):0}% replied · median ${md?md.toFixed(1)+' h':'–'} · ${ds.filter(d=>!d.firstReplyAt&&d.stage!=='Lost').length} waiting</span></div><span>${inr(ov)}</span></div>`}).join('')+`<p class="sm mute" style="margin:8px 0 0">Website form = "Talk to our team" on ether.dev.</p>`;
+  // owners
+  const ow={};open.forEach(d=>{const k=d.ae||'Unassigned';ow[k]=ow[k]||[0,0];ow[k][0]++;ow[k][1]+=amt(d)});
+  const oe=Object.entries(ow).sort((a,b)=>b[1][1]-a[1][1]),om=Math.max(1,...oe.map(o=>o[1][1]));
+  $('#own').innerHTML=oe.map(([k,v])=>fr(k,v[1]/om*100,null,`${v[0]} · ${inr(v[1])}`)).join('');
+  // push
+  const wkEnd=ymd(new Date(now()+7*864e5));
+  const push=open.filter(d=>d.stage!=='New inbound').map(d=>({d,s:score(d)})).sort((a,b)=>a.s.tier-b.s.tier||amt(b.d)-amt(a.d)).slice(0,5);
+  $('#push').innerHTML=push.map(({d,s})=>`<div class="li rl" data-open="${esc(d.id)}"><div>${tierChip(s.tier)} <b style="font-weight:500">${esc(d.company)}</b><br><span class="sm mute">${esc(d.stage)} · ${esc(d.nextStep||'no next step')}${d.nextDate?' · <span class="'+(d.nextDate<today()?'late':'')+'">'+fdate(d.nextDate)+'</span>':''}</span></div><div style="text-align:right">${inr(amt(d))}<br>${av(d.ae)}</div></div>`).join('')||'<p class="mute">Nothing open.</p>';
+  // attention
+  const at=[...waiting.map(d=>[d,'late',`${hrs(d.receivedAt,now())>sla(score(d).tier)?'Past reply target':'Awaiting first reply'} · ${hrs(d.receivedAt,now()).toFixed(1)} h`]),...st.map(d=>[d,'late',`Stalled · ${days(d.lastTouchAt||d.receivedAt)} days quiet${d.nextDate&&d.nextDate<today()?', step overdue':''}`])];
+  $('#attn').innerHTML=at.length?at.slice(0,7).map(([d,c,t])=>`<div class="li rl" data-open="${esc(d.id)}"><div><b style="font-weight:500">${esc(d.company)}</b><br><span class="sm ${c}">${esc(t)}</span></div>${av(d.ae)}</div>`).join(''):'<p class="good">Nothing needs attention.</p>';
+  // feed
+  const fe=all.flatMap(d=>(d.touches||[]).map(t=>({...t,d}))).sort((a,b)=>a.at<b.at?1:-1).slice(0,7);
+  $('#feed').innerHTML=fe.map(t=>`<div class="rl" data-open="${esc(t.d.id)}">${av(t.by)}<div><b style="font-weight:500">${esc(t.by||'Someone')}</b> <span class="mute">· ${esc(t.kind)} · ${esc(t.d.company)}</span><br><span class="sm">${esc(t.note||'')}</span> <span class="sm mute">${fdate(t.at)}</span></div></div>`).join('')||'<p class="mute">No activity yet.</p>';
+  // uses
+  const uc={};all.forEach(d=>(d.useCases||[]).forEach(u=>uc[u]=(uc[u]||0)+1));
+  const ue=Object.entries(uc).sort((a,b)=>b[1]-a[1]).slice(0,7),um=Math.max(1,...ue.map(u=>u[1]));
+  $('#uses').innerHTML=ue.map(u=>fr(u[0],u[1]/um*100,null,u[1])).join('');
+  const bands=['5,000+','1,001–5,000','201–1,000','51–200','1–50','Unknown'].map(b=>[b,all.filter(d=>band(+d.employees)===b).length]).filter(b=>b[1]),bm=Math.max(1,...bands.map(b=>b[1]));
+  $('#sizes').innerHTML=bands.map(b=>fr(b[0],b[1]/bm*100,null,b[1])).join('');
+  {const dp=[...deals.values()].filter(d=>depActive(d)&&(!own||d.fde===own||d.ae===own));$('#dash-dep').innerHTML=dp.length?dp.map(d=>({d,g:gate(d)})).sort((a,b)=>a.g[1]<b.g[1]?-1:1).slice(0,5).map(({d,g})=>`<div class="li rl" data-open="${esc(d.id)}" data-dep-open="1"><div><b style="font-weight:500">${esc(d.company)}</b> <span class="sm mute">· ${esc(d.dep.stage)} · ${esc(d.fde||'')}</span><br><span class="sm ${g[1]}">${esc(g[0])}</span></div><span class="sm mute">${fdate(d.dep.goLive)}</span></div>`).join(''):'<p class="mute">No deployments yet.</p>'}
+  $('#wl').innerHTML=`<div class="f2"><div><div class="big good">${won.length}</div><span class="sm mute">Won · ${inr(won.reduce((a,d)=>a+amt(d),0))}</span></div><div><div class="big" style="color:var(--red)">${lost.length}</div><span class="sm mute">Lost · ${inr(lost.reduce((a,d)=>a+amt(d),0))}</span></div></div>`+[...won,...lost].sort((a,b)=>(b.wonAt||b.lostAt||'')>(a.wonAt||a.lostAt||'')?1:-1).slice(0,4).map(d=>`<div class="li rl" data-open="${esc(d.id)}"><div>${esc(d.company)}<br><span class="sm mute">${esc(d.stage==='Lost'?(d.notes||'Lost'):'Won')}</span></div><span class="${d.stage==='Won'?'good':'late'}">${inr(amt(d))}</span></div>`).join('');
+}
+
+/* inbound */
+function renderInbound(){
+  const qs=$('#q-src').value,wl=waitingList();$('#q-sum').textContent=`${wl.filter(isForm).length} from the website form, ${wl.filter(d=>!isForm(d)).length} by email`;
+  const w=wl.filter(d=>!qs||SRCN(d)===qs).map(d=>({d,s:score(d),h:hrs(d.receivedAt,now())})).sort((a,b)=>a.s.tier-b.s.tier||b.h-a.h);
+  $('#queue').innerHTML=w.length?w.map(({d,s,h})=>{const left=sla(s.tier)-h;return `<div class="qi rl" data-open="${esc(d.id)}">${tierChip(s.tier)}<div><b style="font-weight:500">${esc(d.company)}</b> ${srcChip(d)} <span class="sm mute">· ${esc(d.from?.name||'')}${d.from?.title?', '+esc(d.from.title):''} · score ${s.total}</span><br><span class="sm">${esc(d.subject||'')}</span></div><span class="sm ${left<1?'late':'mute'}" style="white-space:nowrap">${left<0?Math.abs(left).toFixed(1)+' h over':left.toFixed(1)+' h left'}</span></div>`}).join(''):'<p class="good">Every inbound has had a first reply.</p>';
+  const n=w.length;$('#n-wait').hidden=!n;$('#n-wait').textContent=n;
+}
+
+/* deals */
+function filtered(){const ft=$('#f-tier').value,fo=$('#f-owner').value,fop=$('#f-open').value,fs=$('#f-src').value;return [...deals.values()].filter(d=>(!fs||SRCN(d)===fs)&&(fop==='all'||isOpen(d))&&(!ft||score(d).tier==ft)&&(!fo||d.ae===fo||d.fde===fo))}
+function renderDeals(){
+  const ds=filtered();const tot=ds.reduce((a,d)=>a+amt(d),0);
+  $('#dl-sum').textContent=`${ds.length} deals · ${inr(tot)} · weighted ${inr(ds.filter(isOpen).reduce((a,d)=>a+amt(d)*prob(d.stage)/100,0))}`;
+  $('#board').hidden=layout!=='board';$('#dtab').hidden=layout!=='table';
+  $('#lay-b').setAttribute('aria-pressed',layout==='board');$('#lay-t').setAttribute('aria-pressed',layout==='table');
+  if(layout==='board'){
+    const stages=$('#f-open').value==='all'?STAGES:BOARD;
+    $('#board').innerHTML=stages.map(st=>{const c=ds.filter(d=>d.stage===st).sort((a,b)=>score(a).tier-score(b).tier||amt(b)-amt(a));return `<div class="col" data-stage="${esc(st)}"><div class="ch">${esc(st)}<span>${c.length}</span></div><div class="cv">${inr(c.reduce((a,d)=>a+amt(d),0))} · ${prob(st)}%</div>${c.map(d=>{const s=score(d),w=!d.firstReplyAt&&isOpen(d);return `<div class="dc" draggable="true" data-id="${esc(d.id)}" data-open="${esc(d.id)}" tabindex="0"><div class="r"><b style="font-weight:500">${esc(d.company)}</b>${tierChip(s.tier)}</div><div class="r"><span>${inr(amt(d))}</span>${av(d.ae)}</div><div class="r"><span class="sm ${w||stalled(d)?'late':'mute'}">${w?'Awaiting reply':stalled(d)?'Stalled':'Close '+fdate(closeOf(d))}</span>${isForm(d)?srcChip(d):''}</div></div>`}).join('')}</div>`}).join('');
+  }else{
+    const [k,dir]=sorts.pl;const key={company:d=>d.company,amount:d=>amt(d),score:d=>score(d).total+(4-score(d).tier)*100,stage:d=>STAGES.indexOf(d.stage),ae:d=>d.ae||'',close:d=>closeOf(d),touch:d=>days(d.lastTouchAt||d.receivedAt)}[k];
+    ds.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*dir});
+    $('#pl').innerHTML=th('pl',[['company','Deal'],['amount','Amount'],['score','Score'],['stage','Stage'],['ae','Owner'],['close','Close date'],['','Next step'],['touch','Last activity']])+'<tbody>'+ds.map(d=>{const s=score(d),lt=days(d.lastTouchAt),w=!d.firstReplyAt&&isOpen(d);return `<tr class="rl" data-open="${esc(d.id)}"><td><b style="font-weight:500">${esc(d.company)}</b> ${srcChip(d)}<br><span class="sm mute">${esc(d.industry||'')}${d.employees?' · '+num(d.employees)+' people':''}</span></td><td>${inr(amt(d))}</td><td>${tierChip(s.tier)} ${s.total}</td><td class="sm">${esc(d.stage)}<br><span class="mute">${prob(d.stage)}%</span></td><td>${av(d.ae)} <span class="sm">${esc(d.ae||'')}</span></td><td class="sm">${fdate(closeOf(d))}</td><td class="sm">${esc(d.nextStep||'')}${d.nextDate?`<br><span class="${d.nextDate<today()&&isOpen(d)?'late':'mute'}">${fdate(d.nextDate)}</span>`:''}</td><td class="sm ${w?'late':''}">${w?'No reply yet':lt===null?'–':lt===0?'Today':lt+' d ago'}</td></tr>`}).join('')+'</tbody>';
+  }
+}
+const th=(t,H)=>'<thead><tr>'+H.map(h=>`<th>${h[0]?`<button data-sort="${t}:${h[0]}">${h[1]}${sorts[t][0]===h[0]?(sorts[t][1]>0?' ↑':' ↓'):''}</button>`:h[1]}</th>`).join('')+'</tr></thead>';
+
+/* companies + contacts */
+function companies(){const m=new Map();for(const d of deals.values()){const k=(d.domain||d.company||'').toLowerCase();const c=m.get(k)||{name:d.company,domain:d.domain,industry:d.industry,hq:d.hq,employees:d.employees,deals:[],owner:d.ae};c.deals.push(d);if(+d.employees>+c.employees)c.employees=d.employees;m.set(k,c)}return [...m.values()].map(c=>({...c,value:c.deals.filter(isOpen).reduce((a,d)=>a+amt(d),0),last:c.deals.map(d=>d.lastTouchAt||d.receivedAt).sort().pop(),tier:Math.min(...c.deals.map(d=>score(d).tier))}))}
+function renderCompanies(){
+  const cs=companies();const[k,dir]=sorts.co;const key={name:c=>c.name,emp:c=>+c.employees||0,value:c=>c.value,tier:c=>c.tier,last:c=>c.last||''}[k];cs.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*dir});
+  $('#co-sum').textContent=`${cs.length} companies`;
+  $('#co').innerHTML=th('co',[['name','Company'],['emp','Employees'],['','Industry'],['tier','Best tier'],['value','Open value'],['','Deals'],['last','Last activity']])+'<tbody>'+cs.map(c=>`<tr class="rl" data-open="${esc(c.deals[0].id)}"><td><b style="font-weight:500">${esc(c.name)}</b><br><span class="sm mute">${esc(c.domain||'')}${c.hq?' · '+esc(c.hq):''}</span></td><td>${c.employees?num(c.employees):'–'}<br><span class="sm mute">${band(+c.employees)}</span></td><td class="sm">${esc(c.industry||'')}</td><td>${tierChip(c.tier)}</td><td>${inr(c.value)}</td><td class="sm">${c.deals.map(d=>esc(d.stage)).join(', ')}</td><td class="sm">${fdate(c.last)}</td></tr>`).join('')+'</tbody>';
+}
+function renderContacts(){
+  const ps=[];for(const d of deals.values())for(const p of d.stakeholders||[])ps.push({...p,company:d.company,deal:d,last:d.lastTouchAt||d.receivedAt});
+  const[k,dir]=sorts.ct;const key={name:p=>p.name,company:p=>p.company,role:p=>p.role||'',last:p=>p.last||''}[k];ps.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*dir});
+  $('#ct-sum').textContent=`${ps.length} contacts · ${ps.filter(p=>p.verified).length} verified`;
+  $('#ct').innerHTML=th('ct',[['name','Name'],['','Title'],['company','Company'],['role','Buying role'],['','Email'],['last','Last activity']])+'<tbody>'+ps.map(p=>`<tr class="rl" data-open="${esc(p.deal.id)}"><td>${av(p.name)} <b style="font-weight:500">${esc(p.name)}</b> <span class="${p.verified?'v':'nv'}">${p.verified?'verified':''}</span></td><td class="sm">${esc(p.title||'')}</td><td class="sm">${esc(p.company)}</td><td class="sm">${esc(p.role||'Unknown')}</td><td class="sm">${esc(p.email||'')}</td><td class="sm">${fdate(p.last)}</td></tr>`).join('')+'</tbody>';
+}
+
+/* tasks */
+function allTasks(){
+  const dt=[...deals.values()].filter(d=>isOpen(d)&&d.nextStep).map(d=>({id:'deal:'+d.id,title:d.nextStep,due:d.nextDate||'',owner:d.ae||'',dealId:d.id,done:false,fromDeal:true}));
+  return [...dt,...[...tasks.values()]];
+}
+function renderTasks(){
+  const T=allTasks(),t0=today(),wk=ymd(new Date(now()+7*864e5));
+  const open=T.filter(t=>!t.done);
+  const groups=[['Overdue',open.filter(t=>t.due&&t.due<t0)],['Today',open.filter(t=>t.due===t0)],['This week',open.filter(t=>t.due>t0&&t.due<=wk)],['Later',open.filter(t=>!t.due||t.due>wk)],['Done',T.filter(t=>t.done).slice(-6)]];
+  $('#tasks').innerHTML=groups.filter(g=>g[1].length).map(([n,ts])=>`<div class="tgrp">${n} · ${ts.length}</div>`+ts.sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).map(t=>{const d=deals.get(t.dealId);return `<div class="tk"><input type="checkbox" data-task="${esc(t.id)}" ${t.done?'checked':''} aria-label="Complete ${esc(t.title)}"><div${d?` class="rl" data-open="${esc(d.id)}"`:''}><span style="${t.done?'text-decoration:line-through;color:var(--mute)':''}">${esc(t.title)}</span><br><span class="sm mute">${d?esc(d.company)+' · ':''}${t.fromDeal?'deal next step':'task'}</span></div><div style="text-align:right"><span class="sm ${n==='Overdue'?'late':'mute'}">${t.due?fdate(t.due):'No date'}</span><br>${av(t.owner)}</div></div>`}).join('')).join('')||'<p class="mute">No tasks.</p>';
+  const od=open.filter(t=>t.due&&t.due<=t0).length;$('#n-task').hidden=!od;$('#n-task').textContent=od;
+}
+
+
+
+
+/* team and access */
+const MODS=[['dashboard','Dashboard'],['analytics','Analytics'],['inbound','Inbound desk'],['deals','Deals'],['deployments','Deployment center'],['companies','Companies'],['contacts','Contacts'],['tasks','Tasks'],['team','Team and access'],['setup','Deal sizing and priority']];
+const RDEF={'Admin':{all:'edit'},
+ 'Sales leader':{dashboard:'edit',analytics:'edit',inbound:'edit',deals:'edit',deployments:'view',companies:'edit',contacts:'edit',tasks:'edit',team:'view',setup:'edit'},
+ 'Account executive':{dashboard:'view',analytics:'view',inbound:'edit',deals:'edit',deployments:'view',companies:'edit',contacts:'edit',tasks:'edit',team:'none',setup:'view'},
+ 'Forward-deployed engineer':{dashboard:'view',analytics:'none',inbound:'none',deals:'view',deployments:'edit',companies:'view',contacts:'view',tasks:'edit',team:'none',setup:'none'},
+ 'Leadership viewer':{dashboard:'view',analytics:'view',inbound:'view',deals:'view',deployments:'view',companies:'view',contacts:'view',tasks:'none',team:'none',setup:'view'}};
+const RDESC={'Admin':'Full control, including roles, access and settings','Sales leader':'Runs the pipeline and settings; sees deployments','Account executive':'Works inbound and deals; reads deployments','Forward-deployed engineer':'Owns deployments; reads deals and accounts','Leadership viewer':'Read-only dashboards and pipeline'};
+const DEF_TEAM=[
+ {id:'m1',name:'Bhupender',email:'bhupender@ether.example',title:'Deal desk owner',role:'Admin',status:'Active'},
+ {id:'m2',name:'Neel Kapoor',email:'neel.kapoor@ether.example',title:'Head of Enterprise Sales',role:'Sales leader',status:'Active'},
+ {id:'m3',name:'Riya Sharma',email:'riya.sharma@ether.example',title:'Enterprise AE, West and South',role:'Account executive',status:'Active'},
+ {id:'m4',name:'Arjun Malhotra',email:'arjun.malhotra@ether.example',title:'Enterprise AE, BFSI',role:'Account executive',status:'Active'},
+ {id:'m5',name:'Meera Iyer',email:'meera.iyer@ether.example',title:'Enterprise AE, mid-market',role:'Account executive',status:'Active'},
+ {id:'m6',name:'Karan Mehta',email:'karan.mehta@ether.example',title:'FDE, BFSI and on-prem',role:'Forward-deployed engineer',status:'Active'},
+ {id:'m7',name:'Sana Qureshi',email:'sana.qureshi@ether.example',title:'FDE, healthcare and pharma',role:'Forward-deployed engineer',status:'Active'},
+ {id:'m8',name:'Aditya Rao',email:'aditya.rao@ether.example',title:'FDE, telecom and CX',role:'Forward-deployed engineer',status:'Active'},
+ {id:'m9',name:'Ishita Banerjee',email:'ishita.banerjee@ether.example',title:'FDE, retail',role:'Forward-deployed engineer',status:'Active'},
+ {id:'m10',name:'Vivek Nair',email:'vivek.nair@ether.example',title:'FDE, manufacturing',role:'Forward-deployed engineer',status:'Active'},
+ {id:'m11',name:'Tanvi Rao',email:'tanvi.rao@ether.example',title:"Founder's office",role:'Leadership viewer',status:'Invited'}];
+let TEAM=DEF_TEAM.map(m=>({...m})),asWho='m1';
+const first=n=>String(n||'').split(/\s+/)[0];
+const AES=()=>TEAM.filter(m=>m.role==='Account executive'&&m.status!=='Suspended').map(m=>first(m.name));
+const FDES=()=>TEAM.filter(m=>m.role==='Forward-deployed engineer'&&m.status!=='Suspended').map(m=>first(m.name));
+function acc(mod,m){m=m||TEAM.find(x=>x.id===asWho)||TEAM[0];if(!m||m.status==='Suspended')return 'none';const r=RDEF[m.role]||{};return (m.access&&m.access[mod])||r[mod]||r.all||'none'}
+const canEdit=mod=>acc(mod)==='edit';
+function saveTeam(){renderAll();nav();if(db)db.doc('config/team').set({members:TEAM}).catch(()=>{})}
+function renderTeam(){
+  const ed=canEdit('team');
+  $('#tm-roles').innerHTML=Object.keys(RDEF).map(r=>`<div><b style="font-weight:500">${esc(r)}</b> <span class="sm mute">· ${TEAM.filter(m=>m.role===r).length}</span><p class="sm mute" style="margin:4px 0 0">${esc(RDESC[r])}</p></div>`).join('');
+  const lv=v=>v==='edit'?'Edit':v==='view'?'View':'None';
+  if(!$('#tm-mx').contains(document.activeElement))$('#tm-mx').innerHTML='<tr><th>Member</th><th>Role</th><th>Status</th>'+MODS.map(m=>`<th>${esc(m[1])}</th>`).join('')+'</tr>'+TEAM.map(m=>`<tr><td>${av(m.name)} <b style="font-weight:500">${esc(m.name)}</b><br><span class="sm mute">${esc(m.title||'')} · ${esc(m.email)}</span></td><td><select data-mrole="${esc(m.id)}" ${ed?'':'disabled'} aria-label="Role of ${esc(m.name)}">${Object.keys(RDEF).map(r=>`<option${r===m.role?' selected':''}>${esc(r)}</option>`).join('')}</select></td><td><select data-mstat="${esc(m.id)}" ${ed?'':'disabled'} aria-label="Status of ${esc(m.name)}">${['Active','Invited','Suspended'].map(s=>`<option${s===m.status?' selected':''}>${s}</option>`).join('')}</select></td>`+MODS.map(([k,l])=>{const v=acc(k,m),ov=m.access&&m.access[k];return `<td><select data-macc="${esc(m.id)}:${k}" class="lv-${v[0]}" ${ed&&m.role!=='Admin'?'':'disabled'} aria-label="${esc(m.name)} ${esc(l)}" style="${ov?'border-color:var(--br)':''}">${['edit','view','none'].map(x=>`<option value="${x}"${x===v?' selected':''}>${lv(x)}</option>`).join('')}</select></td>`}).join('')+'</tr>').join('');
+  const keep=(sel,html)=>{const v=sel.value;sel.innerHTML=html;sel.value=v};
+  keep($('#tm-r'),Object.keys(RDEF).filter(r=>r!=='Admin').map(r=>`<option>${esc(r)}</option>`).join(''));
+  $('#tm-add').querySelectorAll('input,select,button').forEach(x=>x.disabled=!ed);
+  const w=$('#as-who');const v=asWho;w.innerHTML=TEAM.filter(m=>m.status!=='Suspended').map(m=>`<option value="${esc(m.id)}">${esc(m.name)} · ${esc(m.role)}</option>`).join('');w.value=v;
+}
+function applyAccess(){
+  $$('aside a').forEach(a=>{const k=a.getAttribute('href').slice(1);a.hidden=acc(k)==='none'});
+  $('#new-deal').hidden=!canEdit('inbound');
+  $('#load-sample').disabled=!canEdit('setup');
+  $('#v-setup').querySelectorAll('input').forEach(x=>x.disabled=!canEdit('setup'));
+  $('#tadd').querySelectorAll('input,select,button').forEach(x=>x.disabled=!canEdit('tasks'));
+  $('#paste').querySelectorAll('input,textarea,button').forEach(x=>x.disabled=!canEdit('inbound'));$('#wf').querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=!canEdit('inbound'));$('#gm').querySelectorAll('input,button').forEach(x=>x.disabled=!canEdit('inbound'));
+  $$('#tasks input[type=checkbox]').forEach(x=>x.disabled=!canEdit('tasks'));
+}
+function lockPanel(){const p=$('#panel');if(!p)return;const de=canEdit('deals'),dp=canEdit('deployments');
+  p.querySelectorAll('.pb input,.pb select,.pb textarea,.pb button,.stg button').forEach(x=>{if(x.closest('[data-copy]'))return;const inDep=!!x.closest('#d-dep');if(inDep?!dp:!de)x.disabled=true});
+  if(!de){const m=$('#d-msg');if(m&&!m.textContent)m.textContent=`View only: your role can read this deal${dp&&p.querySelector('#d-dep')?' and edit its deployment':''}.`}}
+
+/* analytics */
+const OPENST=BOARD.slice(0,7);
+function renderAnalytics(){
+  const o=$('#an-own').value,t=$('#an-tier').value,ind=$('#an-ind').value,sr=$('#an-src').value;
+  const all=[...deals.values()].filter(d=>(!sr||SRCN(d)===sr)&&(!o||d.ae===o)&&(!t||score(d).tier==t)&&(!ind||(d.industry||'').split(' · ')[0]===ind));
+  const open=all.filter(isOpen),won=all.filter(d=>d.stage==='Won'),lost=all.filter(d=>d.stage==='Lost');
+  if(!all.length){$('#an-lead').textContent='No deals match these filters.';['#an-k','#an-conv','#an-fc','#an-big','#an-stk','#an-age','#an-hm','#an-ow'].forEach(s=>$(s).innerHTML='');return}
+  const pipe=open.reduce((a,d)=>a+amt(d),0),wtd=open.reduce((a,d)=>a+amt(d)*prob(d.stage)/100,0);
+  const cyc=won.map(d=>(new Date(d.wonAt||d.updatedAt)-new Date(d.receivedAt))/864e5).filter(x=>x>0);
+  const avgAge=open.length?open.reduce((a,d)=>a+days(d.receivedAt),0)/open.length:0;
+  const si=d=>d.stage==='Won'?7:d.stage==='Lost'||d.stage==='Nurture'?Math.max(0,STAGES.indexOf(d.lostFrom||'Qualified')):STAGES.indexOf(d.stage);
+  const reached=BOARD.map((s,i)=>all.filter(d=>si(d)>=i));
+  let worst=null;
+  for(let i=1;i<BOARD.length;i++){const a=reached[i-1].length,b=reached[i].length;if(a>=2){const r=b/a;if(!worst||r<worst[2])worst=[BOARD[i-1],BOARD[i],r]}}
+  const late=open.filter(d=>prob(d.stage)>=65).reduce((a,d)=>a+amt(d),0);
+  $('#an-lead').textContent=`${inr(pipe)} open across ${open.length} deals; ${Math.round(late/Math.max(1,pipe)*100)}% of it is at Proposal or later.${worst?` The biggest drop is ${worst[0]} to ${worst[1]} (${Math.round(worst[2]*100)}% move on).`:''}`;
+  const K=[[inr(pipe),'Open pipeline',`${open.length} deals`,'acc'],[inr(wtd),'Weighted forecast',`${Math.round(wtd/Math.max(1,pipe)*100)}% of open value`],[inr(open.length?pipe/open.length:0),'Average deal size','land estimate or amount'],[won.length+lost.length?Math.round(won.length/(won.length+lost.length)*100)+'%':'–','Win rate',`${won.length} won, ${lost.length} lost, ${open.length} open`],[cyc.length?Math.round(cyc.reduce((a,b)=>a+b,0)/cyc.length)+' days':'–','Sales cycle','inbound to won'],[Math.round(avgAge)+' days','Average deal age','open deals']];
+  $('#an-k').innerHTML=K.map(k=>`<div class="card kpi ${k[3]||''}"><span>${esc(k[1])}</span><b>${esc(k[0])}</b><span>${esc(k[2])}</span></div>`).join('');
+  const mx=Math.max(1,reached[0].length);
+  $('#an-conv').innerHTML=BOARD.map((s,i)=>{const n=reached[i].length,v=reached[i].reduce((a,d)=>a+amt(d),0);let drop='';if(i<BOARD.length-1){const nx=reached[i+1].length,r=n?nx/n:0;drop=`<div class="drop ${n&&r<.5?'bad':''}">↓ ${n?Math.round(r*100)+'% move on':'–'}</div>`}
+    return `<div class="cvr"><span>${esc(s)}</span><u style="width:${Math.max(3,n/mx*100)}%;${s==='Won'?'background:var(--grn)':''}"></u><b>${n}</b></div><div class="sm mute" style="padding-left:calc(9.5em + 10px);text-align:center;margin-top:-2px">${inr(v)}</div>${drop}`}).join('')+`<p class="sm mute" style="margin:10px 0 0">${lost.length} lost and ${all.filter(d=>d.stage==='Nurture').length} in nurture are counted up to Qualified.</p>`;
+  const cat=[['Commit',open.filter(d=>prob(d.stage)>=65)],['Best case',open.filter(d=>prob(d.stage)>=35&&prob(d.stage)<65)],['Pipeline',open.filter(d=>prob(d.stage)<35)]];
+  $('#an-fc').innerHTML=cat.map(([n,ds])=>`<div><span class="sm mute">${n}</span><b>${inr(ds.reduce((a,d)=>a+amt(d)*prob(d.stage)/100,0))}</b><span class="sm mute">${ds.length} deals · ${inr(ds.reduce((a,d)=>a+amt(d),0))} open</span></div>`).join('');
+  const big=open.slice().sort((a,b)=>amt(b)-amt(a)).slice(0,5);
+  $('#an-big').innerHTML=big.map(d=>`<div class="li rl" data-open="${esc(d.id)}"><div><b style="font-weight:500">${esc(d.company)}</b> ${tierChip(score(d).tier)}<br><span class="sm mute">${esc(d.stage)} · ${prob(d.stage)}%${stalled(d)?' · <span class="late">stalled</span>':''}</span></div><span>${inr(amt(d))}</span></div>`).join('');
+  const sv=OPENST.map(s=>{const ds=open.filter(d=>d.stage===s);return [s,[1,2,3].map(k=>ds.filter(d=>score(d).tier===k).reduce((a,d)=>a+amt(d),0)),ds.length]});
+  const sm=Math.max(1,...sv.map(x=>x[1][0]+x[1][1]+x[1][2]));
+  $('#an-stk').innerHTML=sv.map(([s,v,n])=>{const tot=v[0]+v[1]+v[2];return `<div class="sr"><span>${esc(s)}</span><div class="stk" style="width:${Math.max(2,tot/sm*100)}%">${v.map((x,k)=>x?`<i class="k${k+1}" style="width:${x/Math.max(1,tot)*100}%" title="Tier ${k+1}: ${inr(x)}"></i>`:'').join('')}</div><em>${n} · ${inr(tot)}</em></div>`}).join('');
+  const ag=OPENST.map(s=>{const ds=open.filter(d=>d.stage===s);const avg=ds.length?ds.reduce((a,d)=>a+days(d.stageAt||d.lastTouchAt||d.receivedAt),0)/ds.length:0;return [s,avg,ds.length,ds.filter(stalled).length]});
+  const am=Math.max(1,...ag.map(x=>x[1]));
+  $('#an-age').innerHTML=ag.map(([s,a,n,st])=>`<div class="sr"><span>${esc(s)}</span><div class="stk" style="width:${n?Math.max(2,a/am*100):0}%"><i class="${st?'':'k2'}" style="width:100%;${st?'background:var(--red)':''}"></i></div><em>${n?Math.round(a)+' d avg':'–'}${st?` · <span class="late">${st} quiet</span>`:''}</em></div>`).join('');
+  const inds=[...new Set(open.map(d=>(d.industry||'Other').split(' · ')[0]))].sort();
+  const cell=(ds)=>ds.reduce((a,d)=>a+amt(d),0);
+  const hmMax=Math.max(1,...inds.flatMap(i=>OPENST.map(s=>cell(open.filter(d=>(d.industry||'Other').split(' · ')[0]===i&&d.stage===s)))));
+  const shade=v=>v?`background:color-mix(in srgb,var(--br) ${Math.round(12+v/hmMax*70)}%,var(--card));color:${v/hmMax>.55?'#fff':'var(--ink)'}`:'';
+  $('#an-hm').innerHTML='<tr><th>Industry</th>'+OPENST.map(s=>`<th>${esc(s)}</th>`).join('')+'<th>Total</th></tr>'+inds.map(i=>{const r=open.filter(d=>(d.industry||'Other').split(' · ')[0]===i);return `<tr><td>${esc(i)}</td>${OPENST.map(s=>{const v=cell(r.filter(d=>d.stage===s));return `<td style="${shade(v)}">${v?inr(v):''}</td>`}).join('')}<td><b style="font-weight:500">${inr(cell(r))}</b></td></tr>`}).join('');
+  const ows=[...new Set(open.map(d=>d.ae||'Unassigned'))];
+  $('#an-ow').innerHTML='<tr><th>Owner</th>'+OPENST.map(s=>`<th>${esc(s)}</th>`).join('')+'<th>Open</th><th>Weighted</th></tr>'+ows.map(w=>{const r=open.filter(d=>(d.ae||'Unassigned')===w);return `<tr><td>${av(w==='Unassigned'?'':w)} ${esc(w)}</td>${OPENST.map(s=>{const n=r.filter(d=>d.stage===s).length;return `<td>${n||''}</td>`}).join('')}<td>${inr(cell(r))}</td><td>${inr(r.reduce((a,d)=>a+amt(d)*prob(d.stage)/100,0))}</td></tr>`}).join('');
+}
+
+/* deployments */
+function comp(d){const i=(d.industry||'').toLowerCase(),c=['DPDP Act 2023: notice, consent, purpose limits and breach reporting for personal data','CERT-In directions (2022): report cyber incidents within 6 hours and keep logs for 180 days'];
+  if(/bank|nbfc|financ/.test(i))c.push('RBI Master Direction on outsourcing of IT services (2023): due diligence, audit rights, exit plan','RBI rules on storing payment system data only in India');
+  if(/insur/.test(i))c.push('IRDAI information and cyber security guidelines (2023)');
+  if(/broking|securit/.test(i))c.push('SEBI cyber security and cyber resilience framework (CSCRF, 2024)');
+  if(/health|hospital/.test(i))c.push('Patient data: mask identifiers in prompts, log every access, keep data in the client tenant');
+  if(/pharma/.test(i))c.push('UCPMP 2024 pharma marketing code: review criteria for rep-call checks');
+  if(/telecom/.test(i))c.push('Telecom licence security conditions on subscriber data; call recording consent');
+  if(/customer experience|bpm|bpo/.test(i))c.push('Flow-down clauses from BFSI end clients (RBI, IRDAI audit rights); call recording consent');
+  if(d.deployment==='On-prem'||d.deployment==='Own VPC')c.push('Data residency: data and model endpoints stay in the client environment in India');
+  return c}
+function defApprovals(d){const r=REG.test(d.industry||''),i=(d.industry||'').toLowerCase(),a=[['Client InfoSec questionnaire','Client'],['Data processing agreement','Both'],['Ether legal counsel review','Ether']];
+  if(/bank|nbfc|financ|insur/.test(i))a.push(['Client IT outsourcing committee','Client']);if(/broking|securit/.test(i))a.push(['Client compliance officer sign-off','Client']);if(/health|hospital|pharma/.test(i))a.push(['Client DPO sign-off','Client']);
+  a.push(['Change advisory board','Client'],['Business UAT sign-off','Client']);return a.map(([name,owner])=>({name,owner,status:name==='Ether legal counsel review'&&!r?'Not needed':'Pending'}))}
+const effAuto=d=>{const p=d.dep||{};return 4*Math.max(1,(d.useCases||[]).length)+2*(p.integrations||[]).length+({'Own VPC':4,'On-prem':8,'Ether cloud':0}[d.deployment]??2)+(REG.test(d.industry||'')?3:0)};
+const eff=d=>+(d.dep?.effortDays)>0?+d.dep.effortDays:effAuto(d);
+const remain=d=>Math.max(0,eff(d)-(+d.dep?.loggedHours||0)/8);
+const book30=d=>{const g=d.dep?.goLive?Math.max(1,(new Date(d.dep.goLive+'T00:00')-now())/864e5):60;return remain(d)*Math.min(1,30/g)};
+const depLive=d=>['Live','Hypercare'].includes(d.dep?.stage);
+const depActive=d=>d.dep&&d.stage!=='Lost'&&d.stage!=='Nurture';
+function gate(d){const p=d.dep||{},ap=(p.approvals||[]).filter(a=>a.status!=='Not needed'),pend=ap.filter(a=>a.status==='Pending'),si=DSTAGES.indexOf(p.stage);
+  if(depLive(d))return ['Live in production','st-ok',pend.length];
+  if(p.goLive&&p.goLive<today())return ['Go-live date passed','st-bl',pend.length];
+  if(pend.length&&si>=3)return [`Blocked: ${pend.length} approval${pend.length>1?'s':''} before production`,'st-bl',pend.length];
+  if(pend.length)return [`${pend.length} approval${pend.length>1?'s':''} open`,'st-wt',pend.length];
+  return ['Ready for production','st-ok',0]}
+function renderDeployments(){
+  const f=$('#dp-f').value,deps=[...deals.values()].filter(depActive),ds=deps.filter(d=>!f||d.fde===f);
+  const blocked=ds.filter(d=>gate(d)[1]==='st-bl'),pend=ds.reduce((a,d)=>a+gate(d)[2],0),rem=ds.filter(d=>!depLive(d)).reduce((a,d)=>a+remain(d),0);
+  const nxt=ds.filter(d=>!depLive(d)&&d.dep.goLive).sort((a,b)=>a.dep.goLive<b.dep.goLive?-1:1)[0];
+  const loads=FDE_TEAM.map(p=>deps.filter(d=>d.fde===p.n&&!depLive(d)).reduce((a,d)=>a+book30(d),0)),over=FDE_TEAM.filter((p,i)=>Math.round(loads[i])>CAP);
+  $('#dp-lead').textContent=blocked.length?`${blocked.length} deployment${blocked.length>1?'s are':' is'} blocked on approvals or dates before production${over.length?`, and ${over.map(p=>p.n).join(', ')} ${over.length>1?'are':'is'} over capacity`:''}.`:over.length?`${over.map(p=>p.n).join(', ')} ${over.length>1?'are':'is'} over capacity for the next 30 days; rebalance before new trials.`:'All deployments are on track.';
+  const K=[[ds.length,'Active deployments',`${ds.filter(d=>d.stage==='Won').length} paid, ${ds.filter(d=>d.stage!=='Won').length} in trial or pre-sale`],[Math.round(rem)+' days','Effort remaining',`about ${num(Math.round(rem*8))} engineer hours`],[pend,'Approvals pending','before production'],[nxt?fdate(nxt.dep.goLive):'–','Next go-live',nxt?nxt.company:''],[blocked.length,'Blocked','approvals or dates',blocked.length]];
+  $('#dp-k').innerHTML=K.map(k=>`<div class="card kpi${k[3]?' hot':''}"><span>${esc(k[1])}</span><b>${esc(k[0])}</b><span>${esc(k[2])}</span></div>`).join('');
+  $('#dp-roster').innerHTML=FDE_TEAM.filter(p=>FDES().includes(p.n)).map(p=>[p,FDE_TEAM.indexOf(p)]).map(([p,i])=>{const mine=deps.filter(d=>d.fde===p.n),all=[...deals.values()].filter(d=>d.fde===p.n&&isOpen(d)||d.fde===p.n&&d.stage==='Won'),l=loads[i],pc=Math.min(100,l/CAP*100),nx=mine.filter(d=>!depLive(d)&&d.dep.goLive).sort((a,b)=>a.dep.goLive<b.dep.goLive?-1:1)[0];
+    return `<div class="card fde"><div class="nm">${av(p.n)}<div><b style="font-weight:500">${esc(p.full)}</b><br><span class="sm mute">${esc(p.focus)}</span></div></div>
+<div class="sm"><b style="font-weight:500">${all.length}</b> deals · <b style="font-weight:500">${mine.length}</b> deployments</div>
+<div class="sm mute">${esc([...new Set(all.map(d=>d.company))].join(', ')||'No accounts yet')}</div>
+<div><div class="cap"><s class="${Math.round(l)>CAP?'ov':l>CAP*.8?'hi':''}" style="width:${pc}%"></s></div><span class="sm ${Math.round(l)>CAP?'late':'mute'}">${Math.round(l)} of ${CAP} days booked in the next 30${Math.round(l)>CAP?', over capacity':''}</span></div>
+<div class="sm">${nx?`Next go-live: <span class="rl" data-open="${esc(nx.id)}" style="text-decoration:underline">${esc(nx.company)}</span>, ${fdate(nx.dep.goLive)}`:'<span class="mute">No go-live scheduled</span>'}</div></div>`}).join('');
+  $('#dp-flow').innerHTML=DSTAGES.map(s=>{const n=ds.filter(d=>d.dep.stage===s).length;return `<div class="${n?'on':''}"><b>${n}</b>${esc(s)}</div>`}).join('');
+  const rows=ds.slice().sort((a,b)=>({'st-bl':0,'st-wt':1,'st-ok':2})[gate(a)[1]]-({'st-bl':0,'st-wt':1,'st-ok':2})[gate(b)[1]]||((a.dep.goLive||'9')<(b.dep.goLive||'9')?-1:1));
+  $('#dp-t').innerHTML='<thead><tr><th>Account</th><th>Engineer</th><th>Stage</th><th>Effort</th><th>Integrations</th><th>Compliance</th><th>Approvals</th><th>Go-live</th><th>Status</th></tr></thead><tbody>'+rows.map(d=>{const p=d.dep,si=DSTAGES.indexOf(p.stage),g=gate(d),ints=p.integrations||[],ap=(p.approvals||[]).filter(a=>a.status!=='Not needed'),ok=ap.filter(a=>a.status==='Approved').length,cp=p.compliance||comp(d);
+    return `<tr class="rl" data-open="${esc(d.id)}" data-dep-open="1"><td><b style="font-weight:500">${esc(d.company)}</b><br><span class="sm mute">${esc(d.industry||'')} · ${esc(d.deployment||'')}</span></td><td>${av(d.fde)} <span class="sm">${esc(d.fde||'Unassigned')}</span></td><td class="sm">${esc(p.stage)}<div class="dots">${DSTAGES.map((s,i)=>`<i class="${i<si?'d':i===si?'c':''}"></i>`).join('')}</div></td><td class="sm">${Math.round(eff(d))} days<br><span class="mute">${num(p.loggedHours||0)} h logged</span></td><td class="sm">${ints.filter(x=>x.status==='Done').length}/${ints.length} done<br><span class="mute">${esc(ints.map(x=>x.name).slice(0,3).join(', '))}</span></td><td class="sm">${cp.length} items<br><span class="mute">${esc(cp.map(x=>x.split(/[:(]/)[0].trim()).filter(x=>!/^DPDP|^CERT/.test(x)).slice(0,2).join(', ')||'DPDP, CERT-In')}</span></td><td class="sm">${ok}/${ap.length} approved${ap.length-ok?`<br><span class="mute">${esc(ap.filter(a=>a.status==='Pending').map(a=>a.name).slice(0,2).join(', '))}</span>`:''}</td><td class="sm ${p.goLive&&p.goLive<today()&&!depLive(d)?'late':''}">${fdate(p.goLive)||'–'}</td><td class="sm ${g[1]}">${esc(g[0])}</td></tr>`}).join('')+'</tbody>';
+  const nb=deps.filter(d=>gate(d)[1]==='st-bl').length;$('#n-dep').hidden=!nb;$('#n-dep').textContent=nb;
+}
+
+/* setup */
+function renderSetup(){
+  const F=[['builderShare','Builders, % of employees'],['builderPrice','Price per builder, ₹ a month'],['userShare','App users, % of employees'],['userPrice','Price per app user, ₹ a month'],['vpcFee','Own VPC deployment, ₹ a year'],['onpremFee','On-prem deployment, ₹ a year'],['modelPerHead','Model usage per employee, ₹ a month']];
+  if(!$('#sz').contains(document.activeElement))$('#sz').innerHTML=F.map(f=>`<label>${f[1]}<input type="number" min="0" step="any" data-s="${f[0]}" value="${esc(S[f[0]])}"></label>`).join('');
+  $('#wt').innerHTML='<tr><th>Factor</th><th>Points</th></tr>'+[['Company size',25],['Stakeholder seniority',20],['Use-case breadth',15],['Intent signals',15],['Fit: ops-heavy industry, named systems',15],['Engagement',10]].map(r=>`<tr><td class="sm">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  if(!$('#pr').contains(document.activeElement))$('#pr').innerHTML='<tr><th>Stage</th><th>Win probability, %</th></tr>'+STAGES.map(s=>`<tr><td class="sm">${esc(s)}</td><td><input type="number" min="0" max="100" data-p="${esc(s)}" value="${prob(s)}" style="width:90px" aria-label="${esc(s)} probability"></td></tr>`).join('');
+}
+function fillSelects(){
+  const people=[...AES(),...FDES()];
+  const keep=(sel,html)=>{const v=sel.value;sel.innerHTML=html;sel.value=v};
+  keep($('#f-owner'),'<option value="">All owners</option>'+people.map(p=>`<option>${esc(p)}</option>`).join(''));
+  keep($('#d-own'),'<option value="">Everyone</option>'+people.map(p=>`<option>${esc(p)}</option>`).join(''));
+  keep($('#dp-f'),'<option value="">All engineers</option>'+FDE_TEAM.map(p=>`<option value="${p.n}">${esc(p.full)}</option>`).join(''));
+  keep($('#an-own'),'<option value="">All owners</option>'+AES().map(p=>`<option>${esc(p)}</option>`).join(''));
+  keep($('#an-ind'),'<option value="">All industries</option>'+[...new Set([...deals.values()].map(d=>(d.industry||'Other').split(' · ')[0]))].sort().map(p=>`<option>${esc(p)}</option>`).join(''));
+  keep($('#ta-o'),'<option value="">Owner</option>'+people.map(p=>`<option>${esc(p)}</option>`).join(''));
+  keep($('#ta-deal'),'<option value="">No deal</option>'+[...deals.values()].filter(isOpen).sort((a,b)=>a.company<b.company?-1:1).map(d=>`<option value="${esc(d.id)}">${esc(d.company)}</option>`).join(''));
+}
+
+/* panel */
+const opt=(arr,v,blank)=>(blank!=null?`<option value="">${blank}</option>`:'')+arr.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
+function openPanel(id){openId=id;const d=deals.get(id);if(!d)return;
+  $('#panel').innerHTML=`<div class="ph"><div><h2 id="d-name">${esc(d.company)}</h2><span class="sm mute">${esc(d.code||'')} · ${srcChip(d)} · received ${fdate(d.receivedAt)}</span></div><span id="d-tier"></span><span class="sc" id="d-score"></span><span id="d-amt" class="big"></span><button class="q x" id="d-x">Close</button></div>
+<div class="stg" id="d-stg"></div>
+<div class="pb">
+<div class="acts"><button class="b" id="a-reply">Draft reply with Claude</button><button id="a-prop">Draft proposal</button><button class="q" id="a-verify">Verify with Firecrawl</button><button class="q" id="a-replied"></button>${/^https:\/\//.test(d.threadUrl||'')?`<a class="sm" href="${esc(d.threadUrl)}" target="_blank" rel="noopener" style="align-self:center">Open in Gmail</a>`:''}<button class="q" id="a-del" style="margin-left:auto">Remove</button></div>
+<div class="msg" id="d-msg"></div>
+<div class="pg">
+${isForm(d)?formCard(d):`<div class="card"><h2>Inbound email</h2><p class="sm" style="margin:0 0 6px"><b style="font-weight:500">${esc(d.subject||'(no subject)')}</b><br><span class="mute">From ${esc(d.from?.name||'')} ${d.from?.email?'&lt;'+esc(d.from.email)+'&gt;':''}</span></p><div class="mail">${esc(d.body||'')}</div></div>`}
+<div class="card"><h2>Priority score</h2><div id="d-parts"></div><label class="f" style="margin-top:10px">Tier<select data-f="tierOverride">${opt(['1','2','3'],d.tierOverride||'','Automatic')}</select></label>
+<h2 style="margin-top:12px">Deal value</h2><div id="d-size"></div>
+<div class="f2" style="margin-top:10px"><label class="f">Amount, ₹ a year (blank uses estimate)<input type="number" min="0" data-f="amount" value="${esc(d.amount||'')}"></label><label class="f">Expected close<input type="date" data-f="closeDate" value="${esc(closeOf(d))}"></label></div></div>
+<div class="card"><h2>Company</h2><div class="f2"><label class="f">Company<input data-f="company" value="${esc(d.company)}"></label><label class="f">Domain<input data-f="domain" value="${esc(d.domain||'')}"></label>
+<label class="f">Employees${d.verifiedAt?' <span class="v">verified '+fdate(d.verifiedAt)+'</span>':''}<input type="number" min="0" data-f="employees" value="${esc(d.employees||'')}"></label><label class="f">Industry<input data-f="industry" value="${esc(d.industry||'')}"></label>
+<label class="f">HQ<input data-f="hq" value="${esc(d.hq||'')}"></label><label class="f">Deployment<select data-f="deployment">${opt(DEPS,d.deployment||'Not stated')}</select></label></div>
+<label class="f">Systems they use<input data-f="systems" data-list value="${esc((d.systems||[]).join(', '))}"></label></div>
+<div class="card"><h2>Requirement</h2><label class="f">Use cases<textarea rows="3" data-f="useCases" data-list>${esc((d.useCases||[]).join(', '))}</textarea></label>
+<label class="f">Sender seniority<select data-f="seniority">${Object.entries(SEN).map(([k,v])=>`<option value="${k}"${k===d.seniority?' selected':''}>${v}</option>`).join('')}</select></label>
+<div class="checks">${[['signals','timeline','Timeline given'],['signals','replacing','Replacing a tool'],['signals','security','Security or deployment ask'],['engagement','replied','They replied'],['engagement','meeting','Meeting held'],['engagement','more','Brought more people']].map(c=>`<label><input type="checkbox" data-c="${c[0]}.${c[1]}"${d[c[0]]?.[c[1]]?' checked':''}>${c[2]}</label>`).join('')}</div></div>
+<div class="card"><h2>Buying committee</h2><div id="d-sh"></div><form id="sh-add" class="f2" style="margin-top:10px"><input id="sh-n" placeholder="Name" aria-label="Name"><input id="sh-t" placeholder="Title" aria-label="Title"><input id="sh-e" placeholder="Email" aria-label="Email" style="margin-top:8px"><button class="q" style="margin-top:8px">Add contact</button></form></div>
+<div class="card"><h2>Owner and next step</h2><div class="f2"><label class="f">Account executive<select data-f="ae">${opt(AES(),d.ae,'Unassigned')}</select></label><label class="f">Forward-deployed engineer<select data-f="fde">${opt(FDES(),d.fde,'None')}</select></label>
+<label class="f">Next step<input data-f="nextStep" value="${esc(d.nextStep||'')}"></label><label class="f">Due<input type="date" data-f="nextDate" value="${esc(d.nextDate||'')}"></label></div>
+<label class="f">Notes<textarea rows="2" data-f="notes">${esc(d.notes||'')}</textarea></label>
+<h2 style="margin-top:6px">Activity</h2><div class="tl" id="d-tl"></div><form id="tc" class="f2" style="margin-top:10px"><select id="tc-k" aria-label="Kind">${opt(['Email','Call','Meeting','Note'],'Email')}</select><input id="tc-n" placeholder="What happened" aria-label="What happened"><button class="q" style="margin-top:8px">Log activity</button></form></div>
+</div>
+<div class="card" id="d-dep"></div>
+<div class="card"><h2>Proven at Eternal</h2>${(d.cases||[]).length?(d.cases||[]).filter(k=>CASES[k]).map(k=>`<div class="sh" style="grid-template-columns:1fr"><div><b style="font-weight:500">${esc(CASES[k][0])}</b> <span class="sm mute">· ${esc(CASES[k][1])}</span><br><span class="sm">${esc(CASES[k][2])}</span></div></div>`).join(''):'<p class="sm mute" style="margin:0">No matching Eternal playbook yet.</p>'}<label class="f" style="margin-top:10px">Add a playbook<select id="case-add"><option value="">Choose</option>${Object.entries(CASES).filter(([k])=>!(d.cases||[]).includes(k)).map(([k,c])=>`<option value="${k}">${esc(c[0])}</option>`).join('')}</select></label></div>
+<div class="card"><h2>Draft reply</h2><textarea id="dr-reply" rows="9" data-f="draftReply">${esc(d.draftReply||'')}</textarea><div class="acts" style="margin-top:8px"><button class="q" data-copy="dr-reply">Copy</button><button class="q" id="a-gdraft">Save as Gmail draft</button><span class="sm mute" style="align-self:center">Nothing is sent: you review and send it yourself.</span></div></div>
+<div class="card"><h2>Draft proposal</h2><textarea id="dr-prop" rows="14" data-f="draftProposal">${esc(d.draftProposal||'')}</textarea><div class="acts" style="margin-top:8px"><button class="q" data-copy="dr-prop">Copy</button></div></div>
+</div>`;
+  $('#dr').classList.add('on');renderDepCard(d);refreshPanel();
+  if(!sample){$('#a-reply').disabled=true;$('#a-prop').disabled=true}
+  if(!mcp){$('#a-verify').disabled=true;$('#a-gdraft').disabled=true}
+  lockPanel();
+  $('#d-x').focus();
+}
+function formCard(d){const f=d.form||{};const row=(k,v)=>`<div class="sh" style="grid-template-columns:minmax(0,9em) minmax(0,1fr)"><span class="sm mute">${k}</span><span>${esc(v||'–')}</span></div>`;
+  return `<div class="card"><h2>Talk to our team form</h2><p class="sm mute" style="margin:-6px 0 8px">Submitted on ether.dev, ${fdate(d.receivedAt)}</p>${row('Full name',f.name||d.from?.name)}${row('Job title',f.title||d.from?.title)}${row('Work email',f.email||d.from?.email)}${row('Phone',f.phone)}${row('Company',f.company||d.company)}${row('Company size',f.size||(d.employees?band(+d.employees)+' employees':''))}<div style="margin-top:10px"><span class="sm mute">Anything else</span><div class="mail" style="margin-top:4px">${esc(f.message||d.body||'')}</div></div></div>`}
+function refreshPanel(){const d=deals.get(openId);if(!d||!$('#d-score'))return;const s=score(d),z=size(d);
+  $('#d-tier').innerHTML=tierChip(s.tier);$('#d-score').textContent=s.total;$('#d-amt').textContent=inr(amt(d));
+  const ci=STAGES.indexOf(d.stage);
+  $('#d-stg').innerHTML=STAGES.map((st,i)=>`<button data-stage-set="${esc(st)}" class="${st===d.stage?'cur':i<ci&&ci<7?'done':''}" aria-pressed="${st===d.stage}">${esc(st)}</button>`).join('');
+  $('#d-parts').innerHTML=s.parts.map(p=>`<div class="sb"><span>${p[0]}</span><u><s style="width:${p[1]/p[2]*100}%"></s></u><span class="sm mute">${p[1]}/${p[2]}</span></div>`).join('');
+  $('#d-size').innerHTML=`<div class="f2"><div><div class="big">${inr(z.land)}</div><span class="sm mute">Land estimate, ${num(z.landE)} people</span></div><div><div class="big">${inr(z.expand)}</div><span class="sm mute">Expand, all ${num(d.employees||0)}</span></div></div><p class="sm mute" style="margin:6px 0 0">Weighted: ${inr(amt(d)*prob(d.stage)/100)} at ${prob(d.stage)}% for ${esc(d.stage)}.</p>`;
+  $('#d-sh').innerHTML=(d.stakeholders||[]).map((p,i)=>`<div class="sh"><div>${av(p.name)} <b style="font-weight:500">${esc(p.name)}</b> <span class="${p.verified?'v':'nv'}">${p.verified?'verified':'not verified'}</span><br><span class="sm mute">${esc(p.title||'')}${p.email?' · '+esc(p.email):''}</span><br><a class="sm" style="color:var(--blu)" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(p.name+' '+d.company)}">Find on LinkedIn</a></div><select data-role="${i}" aria-label="Role of ${esc(p.name)}">${opt(ROLES,p.role||'Unknown')}</select></div>`).join('')||'<p class="mute sm">No contacts yet.</p>';
+  const T=[...(d.touches||[])].sort((a,b)=>b.at<a.at?-1:1);
+  $('#d-tl').innerHTML=T.length?T.map(t=>`<div>${av(t.by)} <b style="font-weight:500">${esc(t.kind)}</b> <span class="mute sm">${fdate(t.at)}${t.by?' · '+esc(t.by):''}</span><br><span class="sm">${esc(t.note||'')}</span></div>`).join(''):'<span class="mute sm">No activity yet.</span>';
+  refreshDep(d);
+  $('#a-replied').textContent=d.firstReplyAt?'Replied '+fdate(d.firstReplyAt):'Mark first reply sent';
+}
+
+function renderDepCard(d){const el=$('#d-dep');if(!el)return;const p=d.dep;
+  if(!p){el.innerHTML=`<h2>Deployment</h2><p class="sm mute" style="margin-top:0">No deployment plan yet. Start one to estimate effort, list integrations, compliance and the approvals needed before production.</p><button class="b" id="a-dep">Start deployment plan</button>`;return}
+  const st=['Planned','In progress','Done','Blocked'],as=['Pending','Approved','Not needed'];
+  el.innerHTML=`<h2>Deployment</h2><p id="dp-gate" class="sm" style="margin:-4px 0 10px"></p>
+<div class="f2"><label class="f">Stage<select data-dep="stage">${opt(DSTAGES,p.stage)}</select></label><label class="f">Target go-live<input type="date" data-dep="goLive" value="${esc(p.goLive||'')}"></label>
+<label class="f">Effort, days (estimate ${effAuto(d)})<input type="number" min="0" data-dep="effortDays" value="${esc(p.effortDays||'')}" placeholder="${effAuto(d)}"></label><label class="f">Hours logged<input type="number" min="0" data-dep="loggedHours" value="${esc(p.loggedHours||0)}"></label></div>
+<p class="sm mute" id="dp-eff" style="margin:0 0 10px"></p>
+<h3 style="font-size:15px;margin:6px 0">Integrations</h3>${(p.integrations||[]).map((x,i)=>`<div class="sh"><span>${esc(x.name)}</span><select data-int="${i}" aria-label="${esc(x.name)} status">${opt(st,x.status)}</select></div>`).join('')}
+<form id="int-add" class="f2" style="margin:8px 0 12px"><input id="int-n" placeholder="Add a system, e.g. Okta SSO" aria-label="System"><button class="q">Add</button></form>
+<h3 style="font-size:15px;margin:6px 0">Compliance checklist <span class="sm mute" style="font-weight:400">confirm with legal counsel</span></h3>
+<textarea rows="5" data-dep-list="compliance" aria-label="Compliance checklist">${esc((p.compliance||comp(d)).join('\n'))}</textarea>
+<h3 style="font-size:15px;margin:14px 0 6px">Approvals before production</h3>${(p.approvals||[]).map((a,i)=>`<div class="sh"><div>${esc(a.name)}<br><span class="sm mute">${esc(a.owner)}</span></div><select data-appr="${i}" aria-label="${esc(a.name)}">${opt(as,a.status)}</select></div>`).join('')}
+<form id="ap-add" class="f2" style="margin:8px 0 12px"><input id="ap-n" placeholder="Add an approval" aria-label="Approval"><select id="ap-o" aria-label="Owner">${opt(['Client','Ether','Both'],'Client')}</select><button class="q" style="margin-top:8px">Add approval</button></form>
+<label class="f">Risks and notes<textarea rows="2" data-dep="risks">${esc(p.risks||'')}</textarea></label>`;
+  refreshDep(d)}
+function refreshDep(d){if(!d.dep||!$('#dp-gate'))return;const g=gate(d);$('#dp-gate').innerHTML=`<span class="${g[1]}">${esc(g[0])}</span>`;$('#dp-eff').textContent=`${Math.round(eff(d))} days estimated (${num(Math.round(eff(d)*8))} hours) · ${Math.round(remain(d))} days remaining`}
+function reopen(id){const sc=$('#panel').scrollTop;openPanel(id);$('#panel').scrollTop=sc}
+function saveDep(id,patch){const d=deals.get(id);save(id,{dep:{...(d.dep||{}),...patch}});refreshDep(deals.get(id))}
+function closePanel(){openId=null;$('#dr').classList.remove('on')}
+const dmsg=t=>{const m=$('#d-msg');if(m)m.textContent=t};
+
+/* AI + connectors */
+function mcpErr(e,srv){const c=e&&e.code;return ({server_not_connected:`${srv} isn't connected. Check claude.ai Settings → Connectors.`,needs_reauth:`Reconnect ${srv} in claude.ai Settings → Connectors.`,not_in_manifest:`${srv} isn't allowed for this page in this view.`,approval_required:`${srv} needs your approval. Click again and allow it.`,blocked_by_policy:`That ${srv} action isn't available here.`,selection_required:`Choose which ${srv} connection to use, then try again.`,server_unavailable:`${srv} didn't answer. Try again in a moment.`,held_export:e.message||`Connectors aren't available on this view.`,tool_error:`${srv} reported a problem: ${String(e.message||'').slice(0,160)}`})[c]||`${srv} call failed${c?' ('+c+')':''}.`}
+function aiErr(e){return e&&e.code==='not_granted'?'Claude is not available for this page.':e&&e.code==='rate_limited'?'Claude is busy. Try again shortly.':'Claude could not finish: '+(e&&e.message||'unknown error')}
+const EXTRACT=`You turn an inbound enterprise sales email into a deal record for a sales team. Return ONLY JSON with these keys:
+{"company":string,"domain":string,"industry":string,"hq":string,"employees":number|null,"from":{"name":string,"title":string,"email":string},"stakeholders":[{"name":string,"title":string,"email":string,"role":"Champion"|"Economic buyer"|"IT / security"|"Procurement"|"User"|"Unknown"}],"useCases":[short noun phrases],"deployment":"Not stated"|"Ether cloud"|"Own VPC"|"On-prem","systems":[tool names mentioned],"signals":{"timeline":bool,"replacing":bool,"security":bool},"seniority":"cxo"|"vp"|"director"|"manager"|"ic","subject":string,"summary":string}
+Rules: use only what the email states. employees only if the email states a headcount, else null. Include the sender and everyone in CC in stakeholders. "timeline" = a date, quarter or urgency; "replacing" = an existing tool or contract being replaced; "security" = security review, data residency, VPC or on-prem. Domain from the sender's email. Use empty strings when unknown.`;
+function toDeal(x,extra){const f=x.from||{};const sh=(x.stakeholders||[]).filter(p=>p&&p.name);if(f.name&&!sh.some(p=>p.name===f.name))sh.unshift({...f,role:'Champion'});
+  return {id:uid(),code:'ETH-'+String(Math.floor(Math.random()*9000)+1000),company:x.company||'Unknown company',domain:x.domain||'',industry:x.industry||'',hq:x.hq||'',employees:+x.employees||0,channel:'Email',receivedAt:new Date().toISOString(),subject:x.subject||'',from:{name:f.name||'',title:f.title||'',email:f.email||''},
+    stakeholders:sh.map(p=>({name:p.name,title:p.title||'',email:p.email||'',role:ROLES.includes(p.role)?p.role:'Unknown',verified:false})),body:'',useCases:x.useCases||[],deployment:DEPS.includes(x.deployment)?x.deployment:'Not stated',systems:x.systems||[],
+    signals:{timeline:!!x.signals?.timeline,replacing:!!x.signals?.replacing,security:!!x.signals?.security},seniority:SEN[x.seniority]?x.seniority:'manager',engagement:{replied:false,meeting:false,more:false},stage:'New inbound',ae:'',fde:'',nextStep:'First reply',nextDate:today(),cadenceDays:3,firstReplyAt:'',lastTouchAt:'',touches:[],notes:x.summary||'',...extra}}
+function route(d){const t=score(d).tier,aes=AES(),fdes=FDES();const load=n=>[...deals.values()].filter(x=>isOpen(x)&&x.ae===n).length;
+  if(t<3&&aes.length)d.ae=aes.slice().sort((a,b)=>load(a)-load(b))[0];if(t===1&&fdes.length)d.fde=fdes[Math.floor(Math.random()*fdes.length)];
+  if(t===3){d.nextStep='Nurture reply with case studies';d.cadenceDays=7}if(t===1)d.nextStep='First reply within 2 hours';return d}
+function heuristic(from,cc,sub,body){const m=from.match(/^(.*?)<([^>]+)>(?:\s*,\s*(.*))?$/)||[];const email=(m[2]||from.match(/\S+@\S+/)?.[0]||'').trim();const dom=email.split('@')[1]||'';const name=(m[1]||'').trim()||email.split('@')[0];const title=(m[3]||'').trim();const t=title.toLowerCase();
+  const sen=/chief|ceo|cfo|cto|cio|coo|founder|president/.test(t)?'cxo':/vp|vice/.test(t)?'vp':/director|head/.test(t)?'director':'manager';
+  const ccs=list(cc).map(c=>{const e=c.match(/\S+@\S+/)?.[0]?.replace(/[<>]/g,'')||'';return {name:c.replace(/<.*?>/,'').replace(e,'').trim()||e,title:'',email:e,role:'Unknown'}});const b=body.toLowerCase();
+  return {company:(dom.split('.')[0]||'Unknown').replace(/^./,c=>c.toUpperCase()),domain:dom,from:{name,title,email},stakeholders:[{name,title,email,role:'Champion'},...ccs],useCases:[],subject:sub,seniority:sen,deployment:/on-?prem/.test(b)?'On-prem':/vpc|own cloud|tenant|aws|azure/.test(b)?'Own VPC':'Not stated',signals:{timeline:/q[1-4]|this month|weeks|urgent|by (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/.test(b),replacing:/replac|renew|contract/.test(b),security:/security|on-?prem|vpc|residen|compliance/.test(b)},systems:[],employees:+(body.match(/(\d[\d,]{2,})\s+(employees|people|staff)/i)?.[1]||'').replace(/,/g,'')||null}}
+
+/* search */
+$('#gs').addEventListener('input',()=>{const v=$('#gs').value.trim().toLowerCase(),r=$('#gres');if(v.length<2){r.classList.remove('on');return}
+  const hits=[];for(const d of deals.values()){if(d.company.toLowerCase().includes(v))hits.push([d.id,`<b style="font-weight:500">${esc(d.company)}</b> <span class="sm mute">deal · ${esc(d.stage)}</span>`]);for(const p of d.stakeholders||[])if((p.name||'').toLowerCase().includes(v))hits.push([d.id,`${esc(p.name)} <span class="sm mute">contact · ${esc(d.company)}</span>`]);if((d.useCases||[]).some(u=>u.toLowerCase().includes(v)))hits.push([d.id,`${esc(d.company)} <span class="sm mute">use case match</span>`])}
+  r.innerHTML=hits.slice(0,8).map(h=>`<div data-open="${esc(h[0])}">${h[1]}</div>`).join('')||'<div class="mute sm">No matches</div>';r.classList.add('on')});
+document.addEventListener('click',e=>{if(!e.target.closest('#gres')&&e.target.id!=='gs')$('#gres').classList.remove('on')});
+
+/* events */
+document.addEventListener('click',async e=>{
+  const o=e.target.closest('[data-open]');if(o&&!e.target.closest('input')){$('#gres').classList.remove('on');openPanel(o.dataset.open);if(o.dataset.depOpen){const c=$('#d-dep');if(c)c.scrollIntoView({block:'start'})}return}
+  const sb=e.target.closest('[data-sort]');if(sb){const[t,k]=sb.dataset.sort.split(':');sorts[t]=[k,sorts[t][0]===k?-sorts[t][1]:(['company','stage','ae','close','name','role'].includes(k)?1:-1)];renderAll();return}
+  const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText($('#'+cp.dataset.copy).value);cp.textContent='Copied'}catch{cp.textContent='Select and copy'}setTimeout(()=>cp.textContent='Copy',1500);return}
+  if(e.target.id==='lay-b'||e.target.id==='lay-t'){layout=e.target.id==='lay-b'?'board':'table';renderDeals();return}
+  if(e.target.id==='new-deal'){location.hash='#inbound';setTimeout(()=>$('#p-from').focus(),50);return}
+  if(e.target.id==='dr'||e.target.id==='d-x'){closePanel();return}
+  const id=openId,d=deals.get(id);if(!d)return;
+  if(e.target.id==='a-dep'){const loads=n=>[...deals.values()].filter(x=>x.fde===n&&x.dep&&!depLive(x)).reduce((a,x)=>a+remain(x),0);const f=d.fde||FDE_TEAM.map(p=>p.n).sort((a,b)=>loads(a)-loads(b))[0];
+    const dep={stage:'Scoping',effortDays:null,loggedHours:0,goLive:ymd(new Date(now()+45*864e5)),integrations:(d.systems||[]).map(s=>({name:s,status:'Planned'})),approvals:defApprovals(d),risks:''};save(id,{dep,fde:f});reopen(id);return}
+  const ss=e.target.closest('[data-stage-set]');if(ss){save(id,{stage:ss.dataset.stageSet});return}
+  if(e.target.id==='a-replied'&&!d.firstReplyAt){const at=new Date().toISOString();save(id,{firstReplyAt:at,lastTouchAt:at,stage:d.stage==='New inbound'?'Qualified':d.stage,nextStep:d.stage==='New inbound'?'Book discovery call':d.nextStep,engagement:{...(d.engagement||{})},touches:[...(d.touches||[]),{at,kind:'Email',note:'First reply sent',by:d.ae||''}]})}
+  if(e.target.id==='a-del'){$('#cf-t').textContent=`Remove ${d.company} from the CRM?`;$('#cf').classList.add('on');$('#cf-y').onclick=()=>{$('#cf').classList.remove('on');removeDeal(id)};$('#cf-n').onclick=()=>$('#cf').classList.remove('on');$('#cf-n').focus()}
+  if(e.target.id==='a-reply'||e.target.id==='a-prop'){
+    const isP=e.target.id==='a-prop',btn=e.target,box=$(isP?'#dr-prop':'#dr-reply');btn.disabled=true;dmsg('Claude is drafting…');const s=score(d);
+    const brief=JSON.stringify({company:d.company,industry:d.industry,hq:d.hq,employees:d.employees,tier:s.tier,stage:d.stage,from:d.from,stakeholders:d.stakeholders,useCases:d.useCases,deployment:d.deployment,systems:d.systems,signals:d.signals,emailSubject:d.subject,emailBody:d.body,owner:d.ae,engineer:d.fde});
+    const ask=isP?`Write a one-page proposal in plain text (no markdown symbols, use short headings in sentence case on their own lines) from Ether to ${d.company}. Sections: Their goals (from the email), Proposed use cases (one line each: what Ether would build and the closest matching Eternal result from the facts, only where it genuinely matches), Deployment and controls, Guided trial plan (4 weeks, week by week, who is involved from both sides), Commercials (say pricing follows Ether's price book and will be confirmed; do not quote any figure), Next steps with owners. Under 450 words. Never invent facts, numbers or customers beyond the list.`:`Write the first reply email from ${d.ae||'the account executive'} at Ether to ${d.from?.name||'the sender'}. Plain text, under 150 words, warm and specific to their use cases, cite at most one matching fact from the list, offer a live walkthrough on their use case with two time options this week, ${s.tier===1?'mention that a forward-deployed engineer will join':'keep it light'}${d.deployment!=='Not stated'?', confirm Ether supports their deployment preference':''}. No pricing. Start with "Hi" and the first name. Sign off with the owner's first name and "Ether". Return only the email body.`;
+    try{const r=await sample(`${PROOF}\n\nDeal:\n${brief}\n\n${ask}`,{onText:({text})=>{box.value=text}});box.value=r.text;save(id,{[isP?'draftProposal':'draftReply']:r.text});dmsg(isP?'Proposal drafted. Review before sharing.':'Reply drafted. Review, then save it as a Gmail draft or copy it.')}catch(err){dmsg(aiErr(err))}
+    btn.disabled=false;
+  }
+  if(e.target.id==='a-gdraft'){const body=$('#dr-reply').value.trim();if(!body){dmsg('Draft a reply first.');return}
+    const to=[d.from?.email].filter(x=>/^\S+@\S+\.\S+$/.test(x||''));if(!to.length){dmsg('This deal has no sender email.');return}
+    const cc=(d.stakeholders||[]).map(p=>p.email).filter(x=>x&&!to.includes(x)&&/^\S+@\S+\.\S+$/.test(x));e.target.disabled=true;dmsg('Saving the draft in Gmail…');
+    try{const r=await mcp.callTool('Gmail','create_draft',{to,cc,subject:/^re:/i.test(d.subject||'')?d.subject:'Re: '+(d.subject||d.company),body});const u=r?.payload?.viewUrl;dmsg('Draft saved in Gmail. Open Gmail to review and send it.');if(u&&/^https:\/\//.test(u)){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=' Open draft';$('#d-msg').append(a)}}catch(err){dmsg(mcpErr(err,'Gmail'))}e.target.disabled=false}
+  if(e.target.id==='a-verify'){if(!d.domain&&!(d.stakeholders||[]).length){dmsg('Add a domain or a contact first.');return}
+    e.target.disabled=true;dmsg('Checking company and people with Firecrawl. This uses Firecrawl credits.');
+    const people=(d.stakeholders||[]).slice(0,9).map(p=>p.email?{email:p.email}:d.domain?{name:p.name,domain:d.domain}:{name:p.name,company:d.company});
+    try{const r=await mcp.callTool('Firecrawl','people_company_enrich',{objective:'Verify an inbound enterprise lead: company headcount, industry and stakeholder titles, to prioritise the deal.',companies:[d.domain?{domain:d.domain}:{name:d.company}],...(people.length?{people}:{})});
+      const raw=JSON.stringify(r.payload??r.content??r).slice(0,24000);let x=null;
+      if(sample){try{x=await sample.json(`From this enrichment result, return ONLY JSON {"employees":number|null,"industry":string,"hq":string,"people":[{"email":string,"name":string,"title":string,"found":boolean}]}. "found" is true only when the result clearly contains that person at this company. Use null or "" when absent.\nPeople asked about: ${JSON.stringify(d.stakeholders.map(p=>({name:p.name,email:p.email})))}\nResult:\n${raw}`)}catch(err){}}
+      if(!x){const m=raw.match(/employee[a-z_]*"?\s*:\s*"?(\d[\d,]*)/i);x={employees:m?+m[1].replace(/,/g,''):null,people:[]}}
+      const patch={verifiedAt:new Date().toISOString()};if(x.employees)patch.employees=x.employees;if(x.industry&&!d.industry)patch.industry=x.industry;if(x.hq&&!d.hq)patch.hq=x.hq;
+      patch.stakeholders=(d.stakeholders||[]).map(p=>{const h=(x.people||[]).find(y=>y.found&&((y.email&&y.email===p.email)||(y.name&&y.name.toLowerCase()===String(p.name).toLowerCase())));return h?{...p,verified:true,title:h.title||p.title}:p});
+      save(id,patch);const vc=patch.stakeholders.filter(p=>p.verified).length;const txt=`Firecrawl ${x.employees?'found '+num(x.employees)+' employees':'found no headcount'}; ${vc} of ${patch.stakeholders.length} people verified.`;openPanel(id);dmsg(txt)}catch(err){dmsg(mcpErr(err,'Firecrawl'))}
+    const b=$('#a-verify');if(b)b.disabled=false}
+});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.s&&el.closest('#sz')){saveSettings({[el.dataset.s]:+el.value||0});return}
+  if(el.dataset.p){saveSettings({prob:{...(S.prob||PROB_DEF),[el.dataset.p]:Math.max(0,Math.min(100,+el.value||0))}});return}
+  if(el.dataset.task){const id=el.dataset.task;if(id.startsWith('deal:')){const d=deals.get(id.slice(5));const at=new Date().toISOString();save(d.id,{nextStep:'',nextDate:'',lastTouchAt:at,touches:[...(d.touches||[]),{at,kind:'Task',note:'Done: '+d.nextStep,by:d.ae||''}]})}else{const t=tasks.get(id);if(t)saveTask({...t,done:el.checked,doneAt:el.checked?new Date().toISOString():''})}return}
+  if(['f-tier','f-owner','f-open','f-src'].includes(el.id)){renderDeals();return}
+  if(el.id==='q-src'){renderInbound();return}
+  if(el.id==='as-who'){asWho=el.value;closePanel();renderAll();nav();return}
+  if(el.dataset.mrole){const m=TEAM.find(x=>x.id===el.dataset.mrole);m.role=el.value;delete m.access;saveTeam();return}
+  if(el.dataset.mstat){TEAM.find(x=>x.id===el.dataset.mstat).status=el.value;saveTeam();return}
+  if(el.dataset.macc){const[id,k]=el.dataset.macc.split(':');const m=TEAM.find(x=>x.id===id);m.access={...(m.access||{}),[k]:el.value};saveTeam();return}
+  if(el.id==='d-own'){renderDashboard();return}
+  if(['an-own','an-tier','an-ind','an-src'].includes(el.id)){renderAnalytics();return}
+  if(el.id==='dp-f'){renderDeployments();return}
+  const d=deals.get(openId);if(!d||!el.closest('#panel'))return;
+  if(el.id==='case-add'&&el.value){save(openId,{cases:[...(d.cases||[]),el.value]});reopen(openId);return}
+  if(el.dataset.dep){let v=el.value;if(el.type==='number')v=+v||(el.dataset.dep==='effortDays'?null:0);saveDep(openId,{[el.dataset.dep]:v});return}
+  if(el.dataset.depList){saveDep(openId,{[el.dataset.depList]:el.value.split('\n').map(x=>x.trim()).filter(Boolean)});return}
+  if(el.dataset.int!=null){saveDep(openId,{integrations:d.dep.integrations.map((x,i)=>i==el.dataset.int?{...x,status:el.value}:x)});return}
+  if(el.dataset.appr!=null){saveDep(openId,{approvals:d.dep.approvals.map((x,i)=>i==el.dataset.appr?{...x,status:el.value}:x)});return}
+  if(el.id==='dp-f'){renderDeployments();return}
+  if(el.dataset.f){let v=el.value;if('list' in el.dataset)v=list(v);if(el.type==='number')v=+v||0;save(openId,{[el.dataset.f]:v});return}
+  if(el.dataset.c){const[g,k]=el.dataset.c.split('.');save(openId,{[g]:{...(d[g]||{}),[k]:el.checked}});return}
+  if(el.dataset.role!=null){save(openId,{stakeholders:d.stakeholders.map((p,i)=>i==el.dataset.role?{...p,role:el.value}:p)})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#cf').classList.contains('on'))$('#cf').classList.remove('on');else if(openId)closePanel();$('#gres').classList.remove('on')}
+  if(e.key==='Enter'&&e.target.classList?.contains('dc'))openPanel(e.target.dataset.id)});
+/* drag and drop */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.dc');if(!c)return;if(!canEdit('deals')){e.preventDefault();return}dragId=c.dataset.id;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',dragId)}catch{}});
+document.addEventListener('dragend',e=>{$$('.dc.drag').forEach(c=>c.classList.remove('drag'));$$('.col.over').forEach(c=>c.classList.remove('over'))});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('.col');if(!c||!dragId)return;e.preventDefault();$$('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
+document.addEventListener('drop',e=>{const c=e.target.closest?.('.col');if(!c||!dragId)return;e.preventDefault();const st=c.dataset.stage,d=deals.get(dragId);if(d&&d.stage!==st){const at=new Date().toISOString();save(dragId,{stage:st,lastTouchAt:at,touches:[...(d.touches||[]),{at,kind:'Note',note:`Moved to ${st}`,by:d.ae||''}]})}dragId=null});
+
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=deals.get(openId);
+  if(f.id==='sh-add'&&d){const n=$('#sh-n').value.trim();if(!n)return;save(openId,{stakeholders:[...(d.stakeholders||[]),{name:n,title:$('#sh-t').value.trim(),email:$('#sh-e').value.trim(),role:'Unknown',verified:false}],engagement:{...(d.engagement||{}),more:true}})}
+  if(f.id==='tc'&&d){const at=new Date().toISOString(),k=$('#tc-k').value;save(openId,{lastTouchAt:at,touches:[...(d.touches||[]),{at,kind:k,note:$('#tc-n').value.trim(),by:d.ae||''}],engagement:k==='Meeting'?{...(d.engagement||{}),meeting:true}:d.engagement});$('#tc-n').value=''}
+  if(f.id==='int-add'&&d){const n=$('#int-n').value.trim();if(!n)return;saveDep(openId,{integrations:[...(d.dep.integrations||[]),{name:n,status:'Planned'}]});reopen(openId)}
+  if(f.id==='ap-add'&&d){const n=$('#ap-n').value.trim();if(!n)return;saveDep(openId,{approvals:[...(d.dep.approvals||[]),{name:n,owner:$('#ap-o').value,status:'Pending'}]});reopen(openId)}
+  if(f.id==='tm-add'){const n=$('#tm-n').value.trim(),em=$('#tm-e').value.trim();if(!n||!em)return;TEAM.push({id:uid('m'),name:n,email:em,title:$('#tm-t').value.trim(),role:$('#tm-r').value||'Account executive',status:'Invited'});f.reset();saveTeam()}
+  if(f.id==='tadd'){const t=$('#ta-t').value.trim();if(!t)return;saveTask({id:uid('t'),title:t,due:$('#ta-d').value,owner:$('#ta-o').value,dealId:$('#ta-deal').value,done:false,createdAt:new Date().toISOString()});f.reset()}
+  if(f.id==='wf'){const F={name:$('#w-n').value.trim(),title:$('#w-t').value.trim(),email:$('#w-e').value.trim(),phone:$('#w-p').value.trim(),company:$('#w-c').value.trim(),size:$('#w-s').value,message:$('#w-m').value.trim()};const wm=$('#w-msg');
+    if(!F.name||!F.email||!F.company||!F.size){wm.textContent='Fill in name, work email, company and size.';return}
+    $('#w-go').disabled=true;wm.textContent=sample&&F.message?'Claude is reading the message…':'Creating the deal…';let x=null;
+    if(sample&&F.message){try{x=await sample.json(`${EXTRACT}\n\nThis came from the website "Talk to our team" form, not an email.\nName: ${F.name}\nJob title: ${F.title}\nWork email: ${F.email}\nCompany: ${F.company}\nCompany size: ${F.size}\nMessage: ${F.message}`)}catch(err){}}
+    if(!x)x=heuristic(`${F.name} <${F.email}>${F.title?', '+F.title:''}`,'','Talk to our team form',F.message);
+    x.company=F.company;x.from={name:F.name,title:F.title,email:F.email};if(!x.employees)x.employees=BAND_EMP[F.size];
+    const deal=route(toDeal(x,{body:F.message,subject:'Talk to our team: '+F.company,channel:'Website form',form:F}));await addDeal(deal);$('#w-go').disabled=false;
+    wm.textContent=`Created ${deal.company} from the website form: Tier ${score(deal).tier}, owner ${deal.ae||'nurture queue'}.`;f.reset();openPanel(deal.id)}
+  if(f.id==='paste'){const from=$('#p-from').value.trim(),cc=$('#p-cc').value.trim(),sub=$('#p-sub').value.trim(),body=$('#p-body').value.trim();const pm=$('#p-msg');
+    if(!body&&!from){pm.textContent='Paste at least the sender and the email body.';return}
+    $('#p-go').disabled=true;pm.textContent=sample?'Claude is reading the email…':'Reading the email…';let x=null;
+    if(sample){try{x=await sample.json(`${EXTRACT}\n\nFrom: ${from}\nCC: ${cc}\nSubject: ${sub}\n\n${body}`)}catch(err){pm.textContent=aiErr(err)+' Using simple parsing instead.'}}
+    if(!x)x=heuristic(from,cc,sub,body);
+    const deal=route(toDeal(x,{body,subject:sub||x.subject||''}));await addDeal(deal);$('#p-go').disabled=false;pm.textContent=`Created ${deal.company}: Tier ${score(deal).tier}, owner ${deal.ae||'nurture queue'}.`;f.reset();openPanel(deal.id)}
+  if(f.id==='gm'){const gm=$('#g-msg');if(!mcp){gm.textContent='Connectors are not available in this view.';return}
+    $('#g-go').disabled=true;gm.textContent='Searching Gmail…';$('#g-list').innerHTML='';
+    try{const r=await mcp.callTool('Gmail','search_threads',{query:$('#g-q').value,pageSize:20,view:'THREAD_VIEW_MINIMAL'});const p=r.payload||{};const th_=p.threads||p.thread||(Array.isArray(p)?p:[]);
+      gm.textContent=th_.length?`${th_.length} threads found. Import the ones that are enterprise inbound.`:'No threads matched that search.';const have=new Set([...deals.values()].map(d=>d.threadId));
+      $('#g-list').innerHTML=th_.map(t=>{const m=(t.messages||[])[0]||t;const sub=t.subject||m.subject||'(no subject)',snd=m.sender||t.sender||'';return `<div class="li"><div><b style="font-weight:500">${esc(sub)}</b><br><span class="sm mute">${esc(typeof snd==='string'?snd:snd.email||snd.name||'')}${m.date?' · '+esc(fdate(m.date)):''}</span><br><span class="sm">${esc((t.snippet||m.snippet||'').slice(0,140))}</span></div><button class="q" data-imp="${esc(t.id)}"${have.has(t.id)?' disabled':''}>${have.has(t.id)?'Imported':'Import'}</button></div>`}).join('')}catch(err){gm.textContent=mcpErr(err,'Gmail')}
+    $('#g-go').disabled=false}
+});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-imp]');if(!b)return;const gm=$('#g-msg');b.disabled=true;b.textContent='Reading…';
+  try{const r=await mcp.callTool('Gmail','get_thread',{threadId:b.dataset.imp,messageFormat:'PLAIN_TEXT'});const p=r.payload||{};const m=(p.messages||[])[0]||{};
+    const raw=JSON.stringify((p.messages||[]).slice(0,3).map(x=>({sender:x.sender,to:x.toRecipients,cc:x.ccRecipients,names:x.addressDisplayNames,date:x.date,subject:x.subject,body:String(x.plaintextBody||x.snippet||'').slice(0,6000)})));
+    let x=null;if(sample){try{x=await sample.json(`${EXTRACT}\n\nGmail thread (first messages, JSON):\n${raw}`)}catch(err){gm.textContent=aiErr(err)}}
+    if(!x){const s=m.sender;x=heuristic(typeof s==='string'?s:`${s?.name||''} <${s?.email||''}>`,'',m.subject||'',m.plaintextBody||'')}
+    const rec=m.date?new Date(m.date):null;const deal=route(toDeal(x,{body:String(m.plaintextBody||m.snippet||''),subject:m.subject||x.subject||'',threadId:b.dataset.imp,threadUrl:p.viewUrl||'',receivedAt:rec&&!isNaN(rec)?rec.toISOString():new Date().toISOString()}));
+    await addDeal(deal);b.textContent='Imported';gm.textContent=`Imported ${deal.company}: Tier ${score(deal).tier}.`}catch(err){gm.textContent=mcpErr(err,'Gmail');b.disabled=false;b.textContent='Import'}});
+$('#load-sample').addEventListener('click',async()=>{const ex=new Set([...deals.keys()]);const L=buildSample(new Date()).filter(d=>!ex.has(d.id));$('#ls-msg').textContent=L.length?'Loading…':'Already loaded.';
+  for(const d of L){deals.set(d.id,d);if(db){try{await db.doc('deals/'+d.id).set(d)}catch(err){}}}loaded=true;renderAll();if(L.length)$('#ls-msg').textContent=`${L.length} loaded.`});
+
+/* routing */
+const VIEWS=['dashboard','analytics','inbound','deals','deployments','companies','contacts','tasks','team','setup'];
+function nav(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dashboard';if(acc(v)==='none'){const f=VIEWS.find(x=>acc(x)!=='none');if(!location.hash||!VIEWS.includes(location.hash.slice(1))){v=f||v}}const locked=acc(v)==='none';[...VIEWS,'locked'].forEach(x=>$('#v-'+x).classList.toggle('on',locked?x==='locked':x===v));applyAccess();$$('aside a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+window.addEventListener('hashchange',nav);
+function renderAll(){fillSelects();renderDashboard();renderInbound();renderDeals();renderAnalytics();renderDeployments();renderCompanies();renderContacts();renderTasks();renderTeam();renderSetup();applyAccess()}
+nav();renderAll();setInterval(()=>{renderDashboard();renderInbound()},60000);
+
+/* capabilities */
+const CU=window.claude?n=>window.claude.use(n):()=>Promise.resolve(null);
+const lt=setTimeout(()=>{if(!loaded){loaded=true;renderAll()}},10000);
+CU('db').then(x=>{db=x;$('#st-db').classList.toggle('on',!!x);if(!x){clearTimeout(lt);loaded=true;renderAll();return}
+  try{x.collection('deals').onSnapshot(snap=>{clearTimeout(lt);loaded=true;const m=new Map();snap.docs.forEach(s=>{const d=s.data();if(d&&d.id)m.set(d.id,{...d})});deals=m;renderAll();if(openId&&deals.has(openId))refreshPanel()},()=>{clearTimeout(lt);loaded=true;renderAll()});
+    x.collection('tasks').onSnapshot(snap=>{const m=new Map();snap.docs.forEach(s=>{const t=s.data();if(t&&t.id)m.set(t.id,{...t})});tasks=m;renderTasks()},()=>{});
+    x.doc('config/team').onSnapshot(s=>{if(s.exists&&Array.isArray(s.data().members)&&s.data().members.length){TEAM=s.data().members.map(m=>({...m,access:m.access?{...m.access}:undefined}));renderAll();nav()}},()=>{});
+    x.doc('config/assumptions').onSnapshot(s=>{if(s.exists){S={...DEF,...s.data()};renderAll();if(openId)refreshPanel()}},()=>{});
+  }catch(e){loaded=true;renderAll()}}).catch(()=>{loaded=true;renderAll()});
+CU('sample').then(x=>{sample=x;$('#st-ai').classList.toggle('on',!!x);$('#p-mode').textContent=x?'Claude reads the email and fills the record':'Simple parsing (Claude unavailable)'}).catch(()=>{});
+CU('mcp').then(x=>{mcp=x;$('#st-mcp').classList.toggle('on',!!x)}).catch(()=>{});
+}
+</script>
+</body>
+</html>
